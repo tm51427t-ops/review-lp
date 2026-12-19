@@ -161,6 +161,66 @@ footer .copy{text-align:center; font-size:12px; color:#b9c4d3; margin:0}
   .js .reveal{opacity:1; transform:none; transition:none}
   .sticky{transition:none}
 }
+
+/* 商品画像（写真が入ったとき） */
+.photo.has-img{padding:0; border:0; background:none; min-height:0; overflow:hidden}
+.photo.has-img img{width:100%; height:auto; display:block; border-radius:var(--r)}
+
+/* ===== 編集モード（URLに ?edit を付けたときだけ使われる） ===== */
+html.lp-editor body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+html.lp-editor .sticky{display:none}
+html.lp-editor .reveal{opacity:1 !important; transform:none !important}
+html.lp-editing [data-edit], html.lp-editing [data-product]{
+  outline:2px dashed var(--orange); outline-offset:2px; border-radius:4px;
+  background:rgba(255,241,118,.35); cursor:text; -webkit-user-select:text; user-select:text;
+}
+html.lp-editing .fv [data-edit], html.lp-editing .fv [data-product]{background:rgba(255,255,255,.12)}
+html.lp-editing a[data-btn]{outline:3px dashed #fff; outline-offset:3px}
+html.lp-editing [data-edit]:focus, html.lp-editing [data-product]:focus{outline-style:solid; background:#fff8c4; color:var(--ink)}
+.ed-banner{background:var(--orange); color:#fff; font-size:14px; font-weight:700; text-align:center; padding:8px 14px; line-height:1.6}
+.ed-photo-tools{display:flex; gap:8px; margin-top:10px}
+.ed-photo-tools button{flex:1}
+.ed-bar{
+  position:fixed; left:0; right:0; bottom:0; z-index:100; background:var(--navy);
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom)); display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;
+  box-shadow:0 -4px 16px rgba(0,0,0,.18);
+}
+.ed-btn{
+  min-height:52px; border:0; border-radius:12px; font-family:inherit; font-size:14px; font-weight:800; line-height:1.3;
+  cursor:pointer; padding:6px; -webkit-tap-highlight-color:transparent;
+}
+.ed-btn:active{transform:scale(.97)}
+.ed-on{background:var(--orange); color:#fff}
+.ed-off{background:#fff; color:var(--navy)}
+.ed-sub{background:#eef2f7; color:var(--navy)}
+.ed-main{background:var(--orange); color:#fff}
+.ed-ghost{background:#fff; color:#b5462f; border:1px solid #e8cfc8}
+.ed-sheet{
+  position:fixed; left:0; right:0; bottom:0; z-index:110; background:#fff; color:var(--ink);
+  border-radius:18px 18px 0 0; box-shadow:0 -8px 30px rgba(0,0,0,.25);
+  max-height:78vh; overflow:auto; padding:16px 16px calc(16px + env(safe-area-inset-bottom));
+  transform:translateY(105%); transition:transform .25s ease;
+}
+.ed-sheet.open{transform:none}
+.ed-sheet h2{font-size:17px; margin:0 0 10px; color:var(--navy)}
+.ed-sheet h3{font-size:15px; margin:16px 0 6px; color:var(--navy)}
+.ed-sheet label{display:block; font-size:13px; font-weight:700; color:var(--sub); margin:8px 0 4px}
+.ed-sheet input[type=text], .ed-sheet input[type=url]{
+  width:100%; font-size:16px; padding:11px; border:1px solid var(--line); border-radius:10px; font-family:inherit; color:var(--ink);
+}
+.ed-sheet input:focus{outline:2px solid var(--orange); border-color:var(--orange)}
+.ed-sheet .ed-btn{width:100%; margin-top:8px}
+.ed-sheet .ed-box{border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-top:8px}
+.ed-sheet .ed-box.flash{border-color:var(--orange); box-shadow:0 0 0 3px rgba(232,103,12,.25)}
+.ed-close{position:sticky; top:-16px; display:flex; justify-content:space-between; align-items:center; background:#fff; padding:4px 0 8px; z-index:1}
+.ed-close button{width:auto !important; min-height:40px; padding:0 16px; margin:0 !important}
+.ed-toast{
+  position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:120;
+  transform:translateX(-50%) translateY(16px); opacity:0; pointer-events:none;
+  background:#222a35; color:#fff; padding:11px 20px; border-radius:999px; font-size:14px; font-weight:700;
+  transition:opacity .2s, transform .2s; max-width:92vw; text-align:center;
+}
+.ed-toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -173,9 +233,9 @@ footer .copy{text-align:center; font-size:12px; color:#b9c4d3; margin:0}
   <div class="wrap">
     <span class="eyebrow">交替勤務・立ち仕事を続けてきた人へ</span>
     <h1>早番、遅番、夜勤明け。<br><span class="fv-hl">横になる時間くらい、</span><br><span class="fv-hl">心地よくいたい。</span></h1>
-    <p class="lead">同じように現場で踏ん張ってきた僕が、（ここに使っているマットレス名を入れる）を実際に使って感じたことを、良いところも気になるところも正直に書きます。</p>
+    <p class="lead">同じように現場で踏ん張ってきた僕が、<span data-product>（ここに使っているマットレス名を入れる）</span>を実際に使って感じたことを、良いところも気になるところも正直に書きます。</p>
     <!-- 商品画像に差し替えるときは、下の div を <img src="画像のURL" alt="（ここに使っているマットレス名を入れる）"> に置き換える -->
-    <div class="photo">【ここに商品画像を入れる】</div>
+    <div class="photo" data-photo>【ここに商品画像を入れる】</div>
     <nav class="toc" aria-label="このページでわかること">
       <p>このページでわかること</p>
       <ol>
@@ -195,16 +255,16 @@ footer .copy{text-align:center; font-size:12px; color:#b9c4d3; margin:0}
     <h2>こんなこと、ありませんか？</h2>
     <p>交替勤務や立ち仕事を続けていると、こういう小さな引っかかりが、毎日少しずつ積み重なっていく。</p>
     <ul class="checks">
-      <li>【ここに悩み①を入れる（例：夜勤明けに横になっても、なかなか寝つけない）】</li>
-      <li>【ここに悩み②を入れる（例：一日立ちっぱなしで、帰るころには足が重い）】</li>
-      <li>【ここに悩み③を入れる（例：休みの日に長く寝ても、起きたときの気分が晴れない）】</li>
+      <li><span data-edit="e01">【ここに悩み①を入れる（例：夜勤明けに横になっても、なかなか寝つけない）】</span></li>
+      <li><span data-edit="e02">【ここに悩み②を入れる（例：一日立ちっぱなしで、帰るころには足が重い）】</span></li>
+      <li><span data-edit="e03">【ここに悩み③を入れる（例：休みの日に長く寝ても、起きたときの気分が晴れない）】</span></li>
     </ul>
     <div class="story">
       <div class="who">僕の場合</div>
-      <p>【ここに当時の体験談を入れる（いつ・どんな勤務のあとで・どう困っていたか。実際にあったことだけを書く）】</p>
-      <p><span class="mk">【ここに一番伝えたい一文を入れる（例：寝る時間は削れないから、せめて寝る場所を見直そうと思った）】</span></p>
+      <p><span data-edit="e04">【ここに当時の体験談を入れる（いつ・どんな勤務のあとで・どう困っていたか。実際にあったことだけを書く）】</span></p>
+      <p><span class="mk"><span data-edit="e05">【ここに一番伝えたい一文を入れる（例：寝る時間は削れないから、せめて寝る場所を見直そうと思った）】</span></span></p>
     </div>
-    <p>そこで試してみたのが、<strong>（ここに使っているマットレス名を入れる）</strong>でした。</p>
+    <p>そこで試してみたのが、<strong><span data-product>（ここに使っているマットレス名を入れる）</span></strong>でした。</p>
   </section>
 
   <!-- 4. 変わった3つの体験 -->
@@ -215,23 +275,23 @@ footer .copy{text-align:center; font-size:12px; color:#b9c4d3; margin:0}
 
     <div class="change">
       <div class="no">1</div>
-      <h3>【ここに変わったこと①を入れる（例：横になったときの寝心地が快適になった）】</h3>
-      <p>【ここに具体的な場面を入れる（例：どの勤務のあと、どんなふうに感じたか）】</p>
-      <p><span class="mk">【ここに①で一番伝えたい一文を入れる】</span></p>
+      <h3><span data-edit="e06">【ここに変わったこと①を入れる（例：横になったときの寝心地が快適になった）】</span></h3>
+      <p><span data-edit="e07">【ここに具体的な場面を入れる（例：どの勤務のあと、どんなふうに感じたか）】</span></p>
+      <p><span class="mk"><span data-edit="e08">【ここに①で一番伝えたい一文を入れる】</span></span></p>
     </div>
 
     <div class="change">
       <div class="no">2</div>
-      <h3>【ここに変わったこと②を入れる（例：寝返りが打ちやすくなった）】</h3>
-      <p>【ここに具体的な場面を入れる】</p>
-      <p><span class="mk">【ここに②で一番伝えたい一文を入れる】</span></p>
+      <h3><span data-edit="e09">【ここに変わったこと②を入れる（例：寝返りが打ちやすくなった）】</span></h3>
+      <p><span data-edit="e10">【ここに具体的な場面を入れる】</span></p>
+      <p><span class="mk"><span data-edit="e11">【ここに②で一番伝えたい一文を入れる】</span></span></p>
     </div>
 
     <div class="change">
       <div class="no">3</div>
-      <h3>【ここに変わったこと③を入れる（例：お気に入りの空間でリラックスできるようになった）】</h3>
-      <p>【ここに具体的な場面を入れる】</p>
-      <p><span class="mk">【ここに③で一番伝えたい一文を入れる】</span></p>
+      <h3><span data-edit="e12">【ここに変わったこと③を入れる（例：お気に入りの空間でリラックスできるようになった）】</span></h3>
+      <p><span data-edit="e13">【ここに具体的な場面を入れる】</span></p>
+      <p><span class="mk"><span data-edit="e14">【ここに③で一番伝えたい一文を入れる】</span></span></p>
     </div>
 
     <div class="caution">
@@ -242,7 +302,7 @@ footer .copy{text-align:center; font-size:12px; color:#b9c4d3; margin:0}
     <!-- 本文途中のボタン（1つ目） -->
     <div class="cta">
       <p class="pre">サイズや素材を見てみたい人は</p>
-      <a class="btn-cta" href="（ここに楽天アフィリエイトURLを入れる）" target="_blank" rel="sponsored noopener">楽天で詳細をチェックする<span class="arrow" aria-hidden="true">›</span></a>
+      <a class="btn-cta" data-btn="b1" href="（ここに楽天アフィリエイトURLを入れる）" target="_blank" rel="sponsored noopener">楽天で詳細をチェックする<span class="arrow" aria-hidden="true">›</span></a>
       <p class="sub">※楽天市場の商品ページに移動します</p>
     </div>
   </section>
@@ -256,26 +316,26 @@ footer .copy{text-align:center; font-size:12px; color:#b9c4d3; margin:0}
     <div class="review good">
       <h3><span class="badge">GOOD</span>良かったところ</h3>
       <ul>
-        <li>【ここに良かったところ①を入れる】</li>
-        <li>【ここに良かったところ②を入れる】</li>
-        <li>【ここに良かったところ③を入れる】</li>
+        <li><span data-edit="e15">【ここに良かったところ①を入れる】</span></li>
+        <li><span data-edit="e16">【ここに良かったところ②を入れる】</span></li>
+        <li><span data-edit="e17">【ここに良かったところ③を入れる】</span></li>
       </ul>
     </div>
 
     <div class="review bad">
       <h3><span class="badge">BAD</span>気になったところ</h3>
       <ul>
-        <li>【ここに気になったところ①を入れる（例：思っていたより重くて、動かすのが大変）】</li>
-        <li>【ここに気になったところ②を入れる（例：届いてすぐは、においが少し気になった）】</li>
+        <li><span data-edit="e18">【ここに気になったところ①を入れる（例：思っていたより重くて、動かすのが大変）】</span></li>
+        <li><span data-edit="e19">【ここに気になったところ②を入れる（例：届いてすぐは、においが少し気になった）】</span></li>
       </ul>
     </div>
 
     <div class="review bad">
       <h3><span class="badge">注意</span>こんな人には向かないかも</h3>
       <ul>
-        <li>【ここに向かない人①を入れる（例：できるだけ価格を抑えたい人）】</li>
-        <li>【ここに向かない人②を入れる（例：やわらかめの寝心地が好きな人）】</li>
-        <li>【ここに向かない人③を入れる（例：置き場所や収納スペースが限られている人）】</li>
+        <li><span data-edit="e20">【ここに向かない人①を入れる（例：できるだけ価格を抑えたい人）】</span></li>
+        <li><span data-edit="e21">【ここに向かない人②を入れる（例：やわらかめの寝心地が好きな人）】</span></li>
+        <li><span data-edit="e22">【ここに向かない人③を入れる（例：置き場所や収納スペースが限られている人）】</span></li>
       </ul>
     </div>
 
@@ -290,16 +350,16 @@ footer .copy{text-align:center; font-size:12px; color:#b9c4d3; margin:0}
     <p class="sec-label">Q&amp;A</p>
     <h2>よくある疑問</h2>
     <details class="qa">
-      <summary>【ここに疑問①を入れる（例：夜勤明けの昼間でも使いやすい？）】</summary>
-      <div class="a">【ここに答え①を入れる（実際に使った範囲のことだけ）】</div>
+      <summary><span data-edit="e23">【ここに疑問①を入れる（例：夜勤明けの昼間でも使いやすい？）】</span></summary>
+      <div class="a"><span data-edit="e24">【ここに答え①を入れる（実際に使った範囲のことだけ）】</span></div>
     </details>
     <details class="qa">
-      <summary>【ここに疑問②を入れる（例：手入れや置き場所はどうしてる？）】</summary>
-      <div class="a">【ここに答え②を入れる】</div>
+      <summary><span data-edit="e25">【ここに疑問②を入れる（例：手入れや置き場所はどうしてる？）】</span></summary>
+      <div class="a"><span data-edit="e26">【ここに答え②を入れる】</span></div>
     </details>
     <details class="qa">
-      <summary>【ここに疑問③を入れる（例：サイズや種類はどれを選んだ？）】</summary>
-      <div class="a">【ここに答え③を入れる】</div>
+      <summary><span data-edit="e27">【ここに疑問③を入れる（例：サイズや種類はどれを選んだ？）】</span></summary>
+      <div class="a"><span data-edit="e28">【ここに答え③を入れる】</span></div>
     </details>
     <p class="note">価格・サイズ・在庫は変わることがあるので、最新の情報は楽天の商品ページで確かめてください。</p>
   </section>
@@ -309,7 +369,7 @@ footer .copy{text-align:center; font-size:12px; color:#b9c4d3; margin:0}
     <h2>気になった人へ</h2>
     <p>仕事は簡単に変えられなくても、休む時間の過ごし方なら、自分で選べる。<br><span class="mk">合いそうだと思ったら、まずは詳細だけでも見てみてください。</span></p>
     <div class="cta">
-      <a class="btn-cta" href="（ここに楽天アフィリエイトURLを入れる）" target="_blank" rel="sponsored noopener">楽天で（ここに使っているマットレス名を入れる）の詳細をチェックする<span class="arrow" aria-hidden="true">›</span></a>
+      <a class="btn-cta" data-btn="b2" href="（ここに楽天アフィリエイトURLを入れる）" target="_blank" rel="sponsored noopener">楽天で<span data-product>（ここに使っているマットレス名を入れる）</span>の詳細をチェックする<span class="arrow" aria-hidden="true">›</span></a>
       <p class="sub">※楽天市場の商品ページに移動します</p>
     </div>
   </div>
@@ -327,13 +387,13 @@ footer .copy{text-align:center; font-size:12px; color:#b9c4d3; margin:0}
       <li>※体調に不安がある方は、医師などの専門家にご相談ください。</li>
       <li>※価格・仕様・在庫などは掲載時点と異なる場合があります。最新の情報はリンク先の商品ページでご確認ください。</li>
     </ul>
-    <p class="copy">© 【ここにサイト名を入れる】</p>
+    <p class="copy">© <span data-edit="e29">【ここにサイト名を入れる】</span></p>
   </div>
 </footer>
 
 <!-- 画面下部の追従ボタン（3つ目） -->
 <div class="sticky" id="sticky">
-  <a class="btn-cta" href="（ここに楽天アフィリエイトURLを入れる）" target="_blank" rel="sponsored noopener">楽天で詳細をチェックする<span class="arrow" aria-hidden="true">›</span></a>
+  <a class="btn-cta" data-btn="b3" href="（ここに楽天アフィリエイトURLを入れる）" target="_blank" rel="sponsored noopener">楽天で詳細をチェックする<span class="arrow" aria-hidden="true">›</span></a>
 </div>
 
 <script>
@@ -365,6 +425,392 @@ footer .copy{text-align:center; font-size:12px; color:#b9c4d3; margin:0}
   so.observe(document.getElementById('top'));
   so.observe(document.getElementById('final-cta'));
   update();
+})();
+</script>
+<script>
+/* ===== 編集機能：URLの最後に ?edit を付けて開いたときだけ動く ===== */
+(function(){
+  'use strict';
+  var params;
+  try { params = new URLSearchParams(location.search); } catch(e) { return; }
+  if (!params.has('edit')) return;
+
+  var KEY = 'reviewLpEdit.v1';
+  var IMG_KEY = 'reviewLpEdit.v1.img';
+  var PRODUCT_PH = '（ここに使っているマットレス名を入れる）';
+  var NG = /治る|治った|治す|疲労回復|不眠(?:が|を)?解消|絶対|[1１][0０][0０]\s*[%％]|日本一|最安値?|必ず|最強|効く|効いた|自律神経|血行|今だけ|期間限定/g;
+
+  var root = document.documentElement;
+  var edits = [].slice.call(document.querySelectorAll('[data-edit]'));
+  var products = [].slice.call(document.querySelectorAll('[data-product]'));
+  var btns = [].slice.call(document.querySelectorAll('a[data-btn]'));
+  var photo = document.querySelector('[data-photo]');
+  var photoOriginal = photo ? photo.innerHTML : '';
+  var titleOriginal = document.title;
+
+  var data = { product:'', texts:{}, btns:{} };
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved && typeof saved === 'object') {
+      if (typeof saved.product === 'string') data.product = saved.product;
+      if (saved.texts && typeof saved.texts === 'object') data.texts = saved.texts;
+      if (saved.btns && typeof saved.btns === 'object') data.btns = saved.btns;
+    }
+  } catch(e) {}
+  var image = '';
+  try { image = localStorage.getItem(IMG_KEY) || ''; } catch(e) {}
+
+  var saveTimer;
+  function save(){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function(){
+      try { localStorage.setItem(KEY, JSON.stringify(data)); }
+      catch(e) { toast('保存できませんでした（容量がいっぱいかも）'); }
+    }, 250);
+  }
+
+  /* --- 小さな部品 --- */
+  function el(tag, attrs, text){
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function(k){ e.setAttribute(k, attrs[k]); });
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  var toastEl = el('div', { 'class':'ed-toast', 'data-editor-ui':'' });
+  document.body.appendChild(toastEl);
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* --- ボタンの文字（矢印は残す） --- */
+  function getLabel(a){
+    var c = a.cloneNode(true);
+    var ar = c.querySelector('.arrow'); if (ar) ar.remove();
+    return c.textContent.trim();
+  }
+  function setLabel(a, text){
+    var ar = a.querySelector('.arrow');
+    [].slice.call(a.childNodes).forEach(function(n){ if (n !== ar) a.removeChild(n); });
+    a.insertBefore(document.createTextNode(text), ar || null);
+  }
+
+  /* --- 写真 --- */
+  function showImage(url){
+    if (!photo) return;
+    photo.innerHTML = '';
+    if (url) {
+      photo.classList.add('has-img');
+      var im = el('img', { src:url, alt:(data.product || '商品画像') });
+      photo.appendChild(im);
+    } else {
+      photo.classList.remove('has-img');
+      photo.innerHTML = photoOriginal;
+    }
+  }
+  function resizeImage(file, done){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var im = new Image();
+      im.onload = function(){
+        var max = 1200;
+        var sc = Math.min(1, max / Math.max(im.naturalWidth, 1));
+        var c = document.createElement('canvas');
+        c.width = Math.round(im.naturalWidth * sc);
+        c.height = Math.round(im.naturalHeight * sc);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        done(c.toDataURL('image/jpeg', 0.82));
+      };
+      im.onerror = function(){ toast('この写真は読み込めませんでした'); };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+  var fileInput = el('input', { type:'file', accept:'image/*', 'data-editor-ui':'', style:'display:none' });
+  document.body.appendChild(fileInput);
+  fileInput.addEventListener('change', function(){
+    var f = fileInput.files && fileInput.files[0];
+    if (!f) return;
+    resizeImage(f, function(url){
+      image = url;
+      showImage(url);
+      try { localStorage.setItem(IMG_KEY, url); toast('写真を入れました'); }
+      catch(e) { toast('写真は表示しましたが、大きすぎて保存できませんでした'); }
+    });
+    fileInput.value = '';
+  });
+  function removeImage(){
+    image = '';
+    try { localStorage.removeItem(IMG_KEY); } catch(e) {}
+    showImage('');
+    toast('写真を外しました');
+  }
+
+  /* --- 保存内容を画面に反映 --- */
+  function applyProduct(except){
+    if (!data.product) return;
+    products.forEach(function(p){ if (p !== except) p.textContent = data.product; });
+    if (photo) { var im = photo.querySelector('img'); if (im) im.alt = data.product; }
+  }
+  function applyAll(){
+    edits.forEach(function(e){
+      var v = data.texts[e.getAttribute('data-edit')];
+      if (typeof v === 'string' && v !== '') e.textContent = v;
+    });
+    applyProduct();
+    btns.forEach(function(a){
+      var b = data.btns[a.getAttribute('data-btn')];
+      if (!b) return;
+      if (b.label) setLabel(a, b.label);
+      if (b.href) a.setAttribute('href', b.href);
+    });
+    if (image) showImage(image);
+  }
+
+  /* --- 編集モード --- */
+  var editing = false;
+  var banner = el('div', { 'class':'ed-banner', 'data-editor-ui':'' }, '編集モード：点線の部分をタップすると書き換えられます');
+  function setEditable(node, on){
+    if (on) {
+      node.setAttribute('contenteditable', 'plaintext-only');
+      if (node.contentEditable !== 'plaintext-only') node.setAttribute('contenteditable', 'true');
+      node.setAttribute('spellcheck', 'false');
+    } else {
+      node.removeAttribute('contenteditable');
+      node.removeAttribute('spellcheck');
+    }
+  }
+  function setEditing(on){
+    editing = on;
+    root.classList.toggle('lp-editing', on);
+    edits.concat(products).forEach(function(n){ setEditable(n, on); });
+    if (on) {
+      [].slice.call(document.querySelectorAll('details.qa')).forEach(function(d){ d.open = true; });
+      if (!banner.parentNode) document.body.insertBefore(banner, document.body.firstChild);
+    } else if (banner.parentNode) {
+      banner.parentNode.removeChild(banner);
+    }
+    photoTools.style.display = on ? '' : 'none';
+    toggleBtn.textContent = on ? '編集モード\nON' : '編集モード\nOFF';
+    toggleBtn.className = 'ed-btn ' + (on ? 'ed-on' : 'ed-off');
+  }
+
+  edits.concat(products).forEach(function(n){
+    n.addEventListener('input', function(){
+      if (n.hasAttribute('data-product')) {
+        data.product = n.textContent.trim();
+        applyProduct(n);
+        productInput.value = data.product;
+        refreshBtnFields();
+      } else {
+        data.texts[n.getAttribute('data-edit')] = n.textContent;
+      }
+      save();
+    });
+    n.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); n.blur(); }
+    });
+    n.addEventListener('paste', function(e){
+      if (!editing) return;
+      e.preventDefault();
+      var t = (e.clipboardData || window.clipboardData).getData('text').replace(/\s*\n\s*/g, ' ');
+      document.execCommand('insertText', false, t);
+    });
+  });
+
+  /* 編集中は、ボタンを押すとリンク設定を開く。Q&Aは開閉しない */
+  document.addEventListener('click', function(e){
+    if (!editing) return;
+    var a = e.target.closest && e.target.closest('a[data-btn]');
+    if (a) { e.preventDefault(); openSheet(a.getAttribute('data-btn')); return; }
+    var sm = e.target.closest && e.target.closest('summary');
+    if (sm) e.preventDefault();
+  }, true);
+
+  /* --- 写真ボタン（写真枠の下） --- */
+  var photoTools = el('div', { 'class':'ed-photo-tools', 'data-editor-ui':'' });
+  var pickBtn = el('button', { type:'button', 'class':'ed-btn ed-main' }, '写真を選ぶ');
+  var delBtn = el('button', { type:'button', 'class':'ed-btn ed-off' }, '写真を外す');
+  pickBtn.addEventListener('click', function(){ fileInput.click(); });
+  delBtn.addEventListener('click', removeImage);
+  photoTools.appendChild(pickBtn); photoTools.appendChild(delBtn);
+  if (photo) photo.parentNode.insertBefore(photoTools, photo.nextSibling);
+
+  /* --- 設定シート（商品名・ボタン・写真） --- */
+  var sheet = el('div', { 'class':'ed-sheet', 'data-editor-ui':'', role:'dialog', 'aria-label':'商品名とリンクの設定' });
+  var head = el('div', { 'class':'ed-close' });
+  head.appendChild(el('h2', null, '商品名・リンク・写真'));
+  var closeBtn = el('button', { type:'button', 'class':'ed-btn ed-sub' }, '閉じる');
+  closeBtn.addEventListener('click', closeSheet);
+  head.appendChild(closeBtn);
+  sheet.appendChild(head);
+
+  sheet.appendChild(el('label', { 'for':'ed-product' }, '商品名（ページ内の商品名がまとめて変わります）'));
+  var productInput = el('input', { type:'text', id:'ed-product', placeholder:'例：〇〇 高反発マットレス' });
+  productInput.value = data.product;
+  productInput.addEventListener('input', function(){
+    data.product = productInput.value.trim();
+    if (data.product) applyProduct(); else products.forEach(function(p){ p.textContent = PRODUCT_PH; });
+    refreshBtnFields();
+    save();
+  });
+  sheet.appendChild(productInput);
+
+  sheet.appendChild(el('h3', null, 'アフィリエイトリンク'));
+  sheet.appendChild(el('label', { 'for':'ed-allurl' }, '3つのボタンに同じURLを入れる'));
+  var allUrl = el('input', { type:'url', id:'ed-allurl', placeholder:'https://hb.afl.rakuten.co.jp/...', inputmode:'url' });
+  sheet.appendChild(allUrl);
+  var allBtn = el('button', { type:'button', 'class':'ed-btn ed-main' }, '3つのボタンに反映');
+  allBtn.addEventListener('click', function(){
+    var u = allUrl.value.trim();
+    if (!/^https?:\/\//i.test(u)) { toast('https:// から始まるURLを入れてください'); return; }
+    btns.forEach(function(a){ setHref(a, u); });
+    refreshBtnFields();
+    toast('3つのボタンにURLを入れました');
+  });
+  sheet.appendChild(allBtn);
+
+  var BTN_NAMES = { b1:'本文の途中のボタン', b2:'一番下のボタン', b3:'画面下に出る追従ボタン' };
+  var btnFields = {};
+  function setHref(a, u){
+    var k = a.getAttribute('data-btn');
+    a.setAttribute('href', u);
+    data.btns[k] = data.btns[k] || {};
+    data.btns[k].href = u;
+    save();
+  }
+  btns.forEach(function(a){
+    var k = a.getAttribute('data-btn');
+    var box = el('div', { 'class':'ed-box' });
+    box.appendChild(el('h3', { style:'margin-top:0' }, BTN_NAMES[k] || k));
+    box.appendChild(el('label', null, 'ボタンの文字'));
+    var lab = el('input', { type:'text' });
+    lab.addEventListener('input', function(){
+      setLabel(a, lab.value);
+      data.btns[k] = data.btns[k] || {};
+      data.btns[k].label = lab.value;
+      save();
+    });
+    box.appendChild(lab);
+    box.appendChild(el('label', null, 'リンク先URL'));
+    var url = el('input', { type:'url', inputmode:'url', placeholder:'https://' });
+    url.addEventListener('input', function(){ setHref(a, url.value.trim()); });
+    box.appendChild(url);
+    btnFields[k] = { box:box, lab:lab, url:url };
+    sheet.appendChild(box);
+  });
+  function refreshBtnFields(){
+    btns.forEach(function(a){
+      var f = btnFields[a.getAttribute('data-btn')];
+      if (document.activeElement !== f.lab) f.lab.value = getLabel(a);
+      if (document.activeElement !== f.url) f.url.value = a.getAttribute('href') || '';
+    });
+  }
+
+  sheet.appendChild(el('h3', null, '商品画像'));
+  var pick2 = el('button', { type:'button', 'class':'ed-btn ed-main' }, '写真を選ぶ');
+  pick2.addEventListener('click', function(){ fileInput.click(); });
+  sheet.appendChild(pick2);
+  var del2 = el('button', { type:'button', 'class':'ed-btn ed-sub' }, '写真を外す');
+  del2.addEventListener('click', removeImage);
+  sheet.appendChild(del2);
+
+  sheet.appendChild(el('h3', null, '保存データ'));
+  var resetBtn = el('button', { type:'button', 'class':'ed-btn ed-ghost' }, 'この端末の編集内容をすべて消す');
+  resetBtn.addEventListener('click', function(){
+    if (!window.confirm('この端末に保存した文字・写真・リンクをすべて消して、元に戻します。よろしいですか？')) return;
+    try { localStorage.removeItem(KEY); localStorage.removeItem(IMG_KEY); } catch(e) {}
+    location.reload();
+  });
+  sheet.appendChild(resetBtn);
+  document.body.appendChild(sheet);
+
+  function openSheet(btnKey){
+    refreshBtnFields();
+    sheet.classList.add('open');
+    if (btnKey && btnFields[btnKey]) {
+      var box = btnFields[btnKey].box;
+      box.classList.add('flash');
+      setTimeout(function(){ if (box.scrollIntoView) box.scrollIntoView({ block:'center' }); btnFields[btnKey].url.focus(); }, 260);
+      setTimeout(function(){ box.classList.remove('flash'); }, 1800);
+    }
+  }
+  function closeSheet(){ sheet.classList.remove('open'); }
+
+  /* --- 完成HTMLを作る --- */
+  function buildHtml(){
+    var r = root.cloneNode(true);
+    [].slice.call(r.querySelectorAll('[data-editor-ui]')).forEach(function(n){ n.parentNode.removeChild(n); });
+    ['js','lp-editor','lp-editing'].forEach(function(c){ r.classList.remove(c); });
+    if (!r.getAttribute('class')) r.removeAttribute('class');
+    [].slice.call(r.querySelectorAll('[contenteditable]')).forEach(function(n){ n.removeAttribute('contenteditable'); n.removeAttribute('spellcheck'); });
+    [].slice.call(r.querySelectorAll('.reveal.in')).forEach(function(n){ n.classList.remove('in'); });
+    [].slice.call(r.querySelectorAll('.sticky.hide')).forEach(function(n){ n.classList.remove('hide'); });
+    [].slice.call(r.querySelectorAll('details[open]')).forEach(function(n){ n.removeAttribute('open'); });
+    if (data.product) {
+      var t = r.querySelector('title');
+      if (t) t.textContent = titleOriginal.split(PRODUCT_PH).join(data.product);
+      var md = r.querySelector('meta[name="description"]');
+      if (md) md.setAttribute('content', md.getAttribute('content').split(PRODUCT_PH).join(data.product));
+    }
+    return { html:'<!DOCTYPE html>\n' + r.outerHTML + '\n', doc:r };
+  }
+  function checkBeforeCopy(r){
+    var issues = [];
+    var body = r.querySelector('body').cloneNode(true);
+    [].slice.call(body.querySelectorAll('script,style')).forEach(function(n){ n.parentNode.removeChild(n); });
+    var text = (r.querySelector('title') ? r.querySelector('title').textContent : '') + body.textContent;
+    var left = (text.match(/【ここに|（ここに/g) || []).length;
+    if (left) issues.push('未入力の目印が ' + left + ' か所残っています');
+    var bad = [].slice.call(r.querySelectorAll('a[data-btn]')).filter(function(a){ return !/^https?:\/\//i.test(a.getAttribute('href') || ''); }).length;
+    if (bad) issues.push('リンク先URLが入っていないボタンが ' + bad + ' つあります');
+    var ng = text.match(NG);
+    if (ng) issues.push('気をつけたい言葉：' + ng.filter(function(v, i, a){ return a.indexOf(v) === i; }).join('、'));
+    return issues;
+  }
+  function copyText(text, msg){
+    var ok = function(){ toast(msg); };
+    var fb = function(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      var done = false; try { done = document.execCommand('copy'); } catch(e) {}
+      document.body.removeChild(ta);
+      toast(done ? msg : 'コピーできませんでした');
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fb);
+    else fb();
+  }
+
+  /* --- 画面下のバー --- */
+  var bar = el('div', { 'class':'ed-bar', 'data-editor-ui':'' });
+  var toggleBtn = el('button', { type:'button', 'class':'ed-btn ed-off', style:'white-space:pre-line' }, '編集モード\nOFF');
+  toggleBtn.addEventListener('click', function(){ setEditing(!editing); toast(editing ? '編集モードにしました' : 'プレビューにしました'); });
+  var setBtn = el('button', { type:'button', 'class':'ed-btn ed-sub' }, '商品名・\nリンク・写真');
+  setBtn.style.whiteSpace = 'pre-line';
+  setBtn.addEventListener('click', function(){ sheet.classList.contains('open') ? closeSheet() : openSheet(); });
+  var copyBtn = el('button', { type:'button', 'class':'ed-btn ed-main' }, '完成HTMLを\nコピー');
+  copyBtn.style.whiteSpace = 'pre-line';
+  copyBtn.addEventListener('click', function(){
+    var b = buildHtml();
+    var issues = checkBeforeCopy(b.doc);
+    if (issues.length && !window.confirm(issues.join('\n') + '\n\nこのままコピーしますか？')) return;
+    copyText(b.html, '完成HTMLをコピーしました（' + Math.round(b.html.length / 1024) + 'KB）');
+  });
+  bar.appendChild(toggleBtn); bar.appendChild(setBtn); bar.appendChild(copyBtn);
+  document.body.appendChild(bar);
+
+  /* --- 起動 --- */
+  root.classList.add('lp-editor');
+  applyAll();
+  setEditing(true);
+
+  /* テスト用 */
+  window.__lpEditor = { buildHtml:buildHtml, checkBeforeCopy:checkBeforeCopy, data:data, setEditing:setEditing };
 })();
 </script>
 </body>
