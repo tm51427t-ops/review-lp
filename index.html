@@ -135,6 +135,14 @@ details.qa .a::before{content:"A. "; color:var(--navy); font-weight:800}
 .final{background:var(--navy-soft); border-radius:var(--r); padding:26px 18px 20px; margin:30px 0 10px; text-align:center}
 .final h2{margin-bottom:10px}
 
+/* 楽天・Amazonの2つ並びボタン */
+.cta-pair{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.cta-pair.one{grid-template-columns:1fr}
+.cta-pair .btn-cta{min-height:58px; font-size:15px; padding:10px 8px; gap:4px}
+.btn-amazon{background:var(--navy); box-shadow:0 4px 0 #142844, 0 8px 18px rgba(31,58,95,.25)}
+.btn-amazon:active{box-shadow:0 1px 0 #142844}
+footer .pr-tag{display:inline-block; font-weight:800; color:#fff; border:1px solid rgba(255,255,255,.6); border-radius:6px; padding:0 8px; margin:0 0 10px; font-size:13px}
+
 /* 追従ボタン */
 .sticky{
   position:fixed; left:0; right:0; bottom:0; z-index:50;
@@ -143,7 +151,9 @@ details.qa .a::before{content:"A. "; color:var(--navy); font-weight:800}
   -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
   transition:transform .25s ease;
 }
-.sticky .btn-cta{max-width:560px; margin:0 auto; min-height:52px; font-size:16px}
+.sticky .cta-pair{max-width:560px; margin:0 auto}
+.sticky .cta-pair .btn-cta{min-height:50px; font-size:14px}
+.sticky .btn-amazon{box-shadow:0 3px 0 #142844}
 .js .sticky.hide{transform:translateY(110%)}
 
 /* 8. フッター */
@@ -175,7 +185,9 @@ html.lp-editing [data-edit], html.lp-editing [data-product]{
   background:rgba(255,241,118,.35); cursor:text; -webkit-user-select:text; user-select:text;
 }
 html.lp-editing .fv [data-edit], html.lp-editing .fv [data-product]{background:rgba(255,255,255,.12)}
-html.lp-editing a[data-btn]{outline:3px dashed #fff; outline-offset:3px}
+html.lp-editing a[data-shop]{outline:3px dashed var(--orange); outline-offset:3px}
+html.no-amazon [data-shop="amazon"], html.no-amazon [data-amazon]{display:none}
+html.no-amazon .cta-pair{grid-template-columns:1fr}
 html.lp-editing [data-edit]:focus, html.lp-editing [data-product]:focus{outline-style:solid; background:#fff8c4; color:var(--ink)}
 .ed-banner{background:var(--orange); color:#fff; font-size:14px; font-weight:700; text-align:center; padding:8px 14px; line-height:1.6}
 .ed-photo-tools{display:flex; gap:8px; margin-top:10px}
@@ -302,8 +314,11 @@ html.lp-editing [data-edit]:focus, html.lp-editing [data-product]:focus{outline-
     <!-- 本文途中のボタン（1つ目） -->
     <div class="cta">
       <p class="pre">サイズや素材を見てみたい人は</p>
-      <a class="btn-cta" data-btn="b1" href="（ここに楽天アフィリエイトURLを入れる）" target="_blank" rel="sponsored noopener">楽天で詳細をチェックする<span class="arrow" aria-hidden="true">›</span></a>
-      <p class="sub">※楽天市場の商品ページに移動します</p>
+      <div class="cta-pair">
+        <a class="btn-cta" data-shop="rakuten" href="（ここに楽天アフィリエイトURLを入れる）" target="_blank" rel="sponsored noopener">楽天市場で詳細を見る<span class="arrow" aria-hidden="true">›</span></a>
+        <a class="btn-cta btn-amazon" data-shop="amazon" href="（ここにAmazonアソシエイトURLを入れる）" target="_blank" rel="sponsored noopener">Amazonで詳細を見る<span class="arrow" aria-hidden="true">›</span></a>
+      </div>
+      <p class="sub">※楽天市場・Amazonの商品ページに移動します</p>
     </div>
   </section>
 
@@ -361,7 +376,7 @@ html.lp-editing [data-edit]:focus, html.lp-editing [data-product]:focus{outline-
       <summary><span data-edit="e27">【ここに疑問③を入れる（例：サイズや種類はどれを選んだ？）】</span></summary>
       <div class="a"><span data-edit="e28">【ここに答え③を入れる】</span></div>
     </details>
-    <p class="note">価格・サイズ・在庫は変わることがあるので、最新の情報は楽天の商品ページで確かめてください。</p>
+    <p class="note">価格・サイズ・在庫は変わることがあるので、最新の情報は各ショップの商品ページで確かめてください。</p>
   </section>
 
   <!-- 7. 一番下のボタン（2つ目） -->
@@ -369,8 +384,11 @@ html.lp-editing [data-edit]:focus, html.lp-editing [data-product]:focus{outline-
     <h2>気になった人へ</h2>
     <p>仕事は簡単に変えられなくても、休む時間の過ごし方なら、自分で選べる。<br><span class="mk">合いそうだと思ったら、まずは詳細だけでも見てみてください。</span></p>
     <div class="cta">
-      <a class="btn-cta" data-btn="b2" href="（ここに楽天アフィリエイトURLを入れる）" target="_blank" rel="sponsored noopener">楽天で<span data-product>（ここに使っているマットレス名を入れる）</span>の詳細をチェックする<span class="arrow" aria-hidden="true">›</span></a>
-      <p class="sub">※楽天市場の商品ページに移動します</p>
+      <div class="cta-pair">
+        <a class="btn-cta" data-shop="rakuten" href="（ここに楽天アフィリエイトURLを入れる）" target="_blank" rel="sponsored noopener">楽天市場で詳細を見る<span class="arrow" aria-hidden="true">›</span></a>
+        <a class="btn-cta btn-amazon" data-shop="amazon" href="（ここにAmazonアソシエイトURLを入れる）" target="_blank" rel="sponsored noopener">Amazonで詳細を見る<span class="arrow" aria-hidden="true">›</span></a>
+      </div>
+      <p class="sub">※楽天市場・Amazonの商品ページに移動します</p>
     </div>
   </div>
 
@@ -379,21 +397,26 @@ html.lp-editing [data-edit]:focus, html.lp-editing [data-product]:focus{outline-
 <!-- 8. フッター（注釈・免責事項） -->
 <footer>
   <div class="wrap">
+    <p class="pr-tag">#PR</p>
     <h2>このページについて</h2>
     <ul>
       <li>※本ページはプロモーション（PR）が含まれています。当ページは楽天アフィリエイトを利用しており、紹介した商品が購入された場合に報酬を受け取ることがあります。</li>
+      <li data-amazon>※Amazonのアソシエイトとして、<span data-site>【ここにサイト名を入れる】</span>は適格販売により収入を得ています。</li>
       <li>※個人の感想であり、使用感には個人差があります。</li>
       <li>※本商品は医薬品・医療機器ではありません。</li>
       <li>※体調に不安がある方は、医師などの専門家にご相談ください。</li>
       <li>※価格・仕様・在庫などは掲載時点と異なる場合があります。最新の情報はリンク先の商品ページでご確認ください。</li>
     </ul>
-    <p class="copy">© <span data-edit="e29">【ここにサイト名を入れる】</span></p>
+    <p class="copy">© <span data-site>【ここにサイト名を入れる】</span></p>
   </div>
 </footer>
 
 <!-- 画面下部の追従ボタン（3つ目） -->
 <div class="sticky" id="sticky">
-  <a class="btn-cta" data-btn="b3" href="（ここに楽天アフィリエイトURLを入れる）" target="_blank" rel="sponsored noopener">楽天で詳細をチェックする<span class="arrow" aria-hidden="true">›</span></a>
+  <div class="cta-pair">
+        <a class="btn-cta" data-shop="rakuten" href="（ここに楽天アフィリエイトURLを入れる）" target="_blank" rel="sponsored noopener">楽天市場で詳細を見る<span class="arrow" aria-hidden="true">›</span></a>
+        <a class="btn-cta btn-amazon" data-shop="amazon" href="（ここにAmazonアソシエイトURLを入れる）" target="_blank" rel="sponsored noopener">Amazonで詳細を見る<span class="arrow" aria-hidden="true">›</span></a>
+      </div>
 </div>
 
 <script>
@@ -438,23 +461,37 @@ html.lp-editing [data-edit]:focus, html.lp-editing [data-product]:focus{outline-
   var KEY = 'reviewLpEdit.v1';
   var IMG_KEY = 'reviewLpEdit.v1.img';
   var PRODUCT_PH = '（ここに使っているマットレス名を入れる）';
+  var SITE_PH = '【ここにサイト名を入れる】';
+  var SHOP_NAMES = { rakuten:'楽天市場', amazon:'Amazon' };
   var NG = /治る|治った|治す|疲労回復|不眠(?:が|を)?解消|絶対|[1１][0０][0０]\s*[%％]|日本一|最安値?|必ず|最強|効く|効いた|自律神経|血行|今だけ|期間限定/g;
 
   var root = document.documentElement;
-  var edits = [].slice.call(document.querySelectorAll('[data-edit]'));
-  var products = [].slice.call(document.querySelectorAll('[data-product]'));
-  var btns = [].slice.call(document.querySelectorAll('a[data-btn]'));
+  var all = function(sel, base){ return [].slice.call((base || document).querySelectorAll(sel)); };
+  var edits = all('[data-edit]');
+  var products = all('[data-product]');
+  var sites = all('[data-site]');
+  var shopBtns = all('a[data-shop]');
   var photo = document.querySelector('[data-photo]');
   var photoOriginal = photo ? photo.innerHTML : '';
   var titleOriginal = document.title;
 
-  var data = { product:'', texts:{}, btns:{} };
+  var data = { product:'', site:'', texts:{}, shops:{ rakuten:'', amazon:'' }, amazonOn:true };
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved && typeof saved === 'object') {
       if (typeof saved.product === 'string') data.product = saved.product;
+      if (typeof saved.site === 'string') data.site = saved.site;
       if (saved.texts && typeof saved.texts === 'object') data.texts = saved.texts;
-      if (saved.btns && typeof saved.btns === 'object') data.btns = saved.btns;
+      if (saved.shops && typeof saved.shops === 'object') {
+        data.shops.rakuten = saved.shops.rakuten || '';
+        data.shops.amazon = saved.shops.amazon || '';
+      }
+      if (typeof saved.amazonOn === 'boolean') data.amazonOn = saved.amazonOn;
+      /* 前の版で入れた楽天URLを引きつぐ */
+      if (!data.shops.rakuten && saved.btns) {
+        var old = saved.btns.b1 || saved.btns.b2 || saved.btns.b3;
+        if (old && old.href) data.shops.rakuten = old.href;
+      }
     }
   } catch(e) {}
   var image = '';
@@ -486,26 +523,13 @@ html.lp-editing [data-edit]:focus, html.lp-editing [data-product]:focus{outline-
     toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
   }
 
-  /* --- ボタンの文字（矢印は残す） --- */
-  function getLabel(a){
-    var c = a.cloneNode(true);
-    var ar = c.querySelector('.arrow'); if (ar) ar.remove();
-    return c.textContent.trim();
-  }
-  function setLabel(a, text){
-    var ar = a.querySelector('.arrow');
-    [].slice.call(a.childNodes).forEach(function(n){ if (n !== ar) a.removeChild(n); });
-    a.insertBefore(document.createTextNode(text), ar || null);
-  }
-
   /* --- 写真 --- */
   function showImage(url){
     if (!photo) return;
     photo.innerHTML = '';
     if (url) {
       photo.classList.add('has-img');
-      var im = el('img', { src:url, alt:(data.product || '商品画像') });
-      photo.appendChild(im);
+      photo.appendChild(el('img', { src:url, alt:(data.product || '商品画像') }));
     } else {
       photo.classList.remove('has-img');
       photo.innerHTML = photoOriginal;
@@ -551,28 +575,34 @@ html.lp-editing [data-edit]:focus, html.lp-editing [data-product]:focus{outline-
 
   /* --- 保存内容を画面に反映 --- */
   function applyProduct(except){
-    if (!data.product) return;
-    products.forEach(function(p){ if (p !== except) p.textContent = data.product; });
-    if (photo) { var im = photo.querySelector('img'); if (im) im.alt = data.product; }
+    products.forEach(function(p){ if (p !== except) p.textContent = data.product || PRODUCT_PH; });
+    if (photo) { var im = photo.querySelector('img'); if (im) im.alt = data.product || '商品画像'; }
+  }
+  function applySite(except){
+    sites.forEach(function(p){ if (p !== except) p.textContent = data.site || SITE_PH; });
+  }
+  function applyShops(){
+    shopBtns.forEach(function(a){
+      var u = data.shops[a.getAttribute('data-shop')];
+      if (u) a.setAttribute('href', u);
+    });
+    root.classList.toggle('no-amazon', !data.amazonOn);
   }
   function applyAll(){
     edits.forEach(function(e){
       var v = data.texts[e.getAttribute('data-edit')];
       if (typeof v === 'string' && v !== '') e.textContent = v;
     });
-    applyProduct();
-    btns.forEach(function(a){
-      var b = data.btns[a.getAttribute('data-btn')];
-      if (!b) return;
-      if (b.label) setLabel(a, b.label);
-      if (b.href) a.setAttribute('href', b.href);
-    });
+    if (data.product) applyProduct();
+    if (data.site) applySite();
+    applyShops();
     if (image) showImage(image);
   }
 
   /* --- 編集モード --- */
   var editing = false;
   var banner = el('div', { 'class':'ed-banner', 'data-editor-ui':'' }, '編集モード：点線の部分をタップすると書き換えられます');
+  var editables = edits.concat(products, sites);
   function setEditable(node, on){
     if (on) {
       node.setAttribute('contenteditable', 'plaintext-only');
@@ -586,9 +616,9 @@ html.lp-editing [data-edit]:focus, html.lp-editing [data-product]:focus{outline-
   function setEditing(on){
     editing = on;
     root.classList.toggle('lp-editing', on);
-    edits.concat(products).forEach(function(n){ setEditable(n, on); });
+    editables.forEach(function(n){ setEditable(n, on); });
     if (on) {
-      [].slice.call(document.querySelectorAll('details.qa')).forEach(function(d){ d.open = true; });
+      all('details.qa').forEach(function(d){ d.open = true; });
       if (!banner.parentNode) document.body.insertBefore(banner, document.body.firstChild);
     } else if (banner.parentNode) {
       banner.parentNode.removeChild(banner);
@@ -598,13 +628,16 @@ html.lp-editing [data-edit]:focus, html.lp-editing [data-product]:focus{outline-
     toggleBtn.className = 'ed-btn ' + (on ? 'ed-on' : 'ed-off');
   }
 
-  edits.concat(products).forEach(function(n){
+  editables.forEach(function(n){
     n.addEventListener('input', function(){
       if (n.hasAttribute('data-product')) {
         data.product = n.textContent.trim();
         applyProduct(n);
         productInput.value = data.product;
-        refreshBtnFields();
+      } else if (n.hasAttribute('data-site')) {
+        data.site = n.textContent.trim();
+        applySite(n);
+        siteInput.value = data.site;
       } else {
         data.texts[n.getAttribute('data-edit')] = n.textContent;
       }
@@ -621,25 +654,25 @@ html.lp-editing [data-edit]:focus, html.lp-editing [data-product]:focus{outline-
     });
   });
 
-  /* 編集中は、ボタンを押すとリンク設定を開く。Q&Aは開閉しない */
+  /* 編集中は、ボタンを押すとURLの設定を開く。Q&Aは開閉しない */
   document.addEventListener('click', function(e){
     if (!editing) return;
-    var a = e.target.closest && e.target.closest('a[data-btn]');
-    if (a) { e.preventDefault(); openSheet(a.getAttribute('data-btn')); return; }
+    var a = e.target.closest && e.target.closest('a[data-shop]');
+    if (a) { e.preventDefault(); openSheet(a.getAttribute('data-shop')); return; }
     var sm = e.target.closest && e.target.closest('summary');
     if (sm) e.preventDefault();
   }, true);
 
   /* --- 写真ボタン（写真枠の下） --- */
   var photoTools = el('div', { 'class':'ed-photo-tools', 'data-editor-ui':'' });
-  var pickBtn = el('button', { type:'button', 'class':'ed-btn ed-main' }, '写真を選ぶ');
+  var pickBtn = el('button', { type:'button', 'class':'ed-btn ed-main' }, 'アルバムから選ぶ');
   var delBtn = el('button', { type:'button', 'class':'ed-btn ed-off' }, '写真を外す');
   pickBtn.addEventListener('click', function(){ fileInput.click(); });
   delBtn.addEventListener('click', removeImage);
   photoTools.appendChild(pickBtn); photoTools.appendChild(delBtn);
   if (photo) photo.parentNode.insertBefore(photoTools, photo.nextSibling);
 
-  /* --- 設定シート（商品名・ボタン・写真） --- */
+  /* --- 設定シート --- */
   var sheet = el('div', { 'class':'ed-sheet', 'data-editor-ui':'', role:'dialog', 'aria-label':'商品名とリンクの設定' });
   var head = el('div', { 'class':'ed-close' });
   head.appendChild(el('h2', null, '商品名・リンク・写真'));
@@ -651,67 +684,56 @@ html.lp-editing [data-edit]:focus, html.lp-editing [data-product]:focus{outline-
   sheet.appendChild(el('label', { 'for':'ed-product' }, '商品名（ページ内の商品名がまとめて変わります）'));
   var productInput = el('input', { type:'text', id:'ed-product', placeholder:'例：〇〇 高反発マットレス' });
   productInput.value = data.product;
-  productInput.addEventListener('input', function(){
-    data.product = productInput.value.trim();
-    if (data.product) applyProduct(); else products.forEach(function(p){ p.textContent = PRODUCT_PH; });
-    refreshBtnFields();
-    save();
-  });
+  productInput.addEventListener('input', function(){ data.product = productInput.value.trim(); applyProduct(); save(); });
   sheet.appendChild(productInput);
 
-  sheet.appendChild(el('h3', null, 'アフィリエイトリンク'));
-  sheet.appendChild(el('label', { 'for':'ed-allurl' }, '3つのボタンに同じURLを入れる'));
-  var allUrl = el('input', { type:'url', id:'ed-allurl', placeholder:'https://hb.afl.rakuten.co.jp/...', inputmode:'url' });
-  sheet.appendChild(allUrl);
-  var allBtn = el('button', { type:'button', 'class':'ed-btn ed-main' }, '3つのボタンに反映');
-  allBtn.addEventListener('click', function(){
-    var u = allUrl.value.trim();
-    if (!/^https?:\/\//i.test(u)) { toast('https:// から始まるURLを入れてください'); return; }
-    btns.forEach(function(a){ setHref(a, u); });
-    refreshBtnFields();
-    toast('3つのボタンにURLを入れました');
-  });
-  sheet.appendChild(allBtn);
+  sheet.appendChild(el('label', { 'for':'ed-site' }, 'サイト名（フッターの表記に使います）'));
+  var siteInput = el('input', { type:'text', id:'ed-site', placeholder:'例：〇〇の交替勤務レビュー' });
+  siteInput.value = data.site;
+  siteInput.addEventListener('input', function(){ data.site = siteInput.value.trim(); applySite(); save(); });
+  sheet.appendChild(siteInput);
 
-  var BTN_NAMES = { b1:'本文の途中のボタン', b2:'一番下のボタン', b3:'画面下に出る追従ボタン' };
-  var btnFields = {};
-  function setHref(a, u){
-    var k = a.getAttribute('data-btn');
-    a.setAttribute('href', u);
-    data.btns[k] = data.btns[k] || {};
-    data.btns[k].href = u;
-    save();
-  }
-  btns.forEach(function(a){
-    var k = a.getAttribute('data-btn');
+  sheet.appendChild(el('h3', null, '購入ボタンのリンク先'));
+  var shopFields = {};
+  ['rakuten', 'amazon'].forEach(function(shop){
     var box = el('div', { 'class':'ed-box' });
-    box.appendChild(el('h3', { style:'margin-top:0' }, BTN_NAMES[k] || k));
-    box.appendChild(el('label', null, 'ボタンの文字'));
-    var lab = el('input', { type:'text' });
-    lab.addEventListener('input', function(){
-      setLabel(a, lab.value);
-      data.btns[k] = data.btns[k] || {};
-      data.btns[k].label = lab.value;
+    box.appendChild(el('label', { 'for':'ed-url-' + shop, style:'margin-top:0' }, SHOP_NAMES[shop] + 'で詳細を見る のURL（3か所まとめて変わります）'));
+    var inp = el('input', { type:'url', id:'ed-url-' + shop, inputmode:'url', placeholder:'https://' });
+    inp.value = data.shops[shop];
+    inp.addEventListener('input', function(){
+      data.shops[shop] = inp.value.trim();
+      applyShops();
       save();
     });
-    box.appendChild(lab);
-    box.appendChild(el('label', null, 'リンク先URL'));
-    var url = el('input', { type:'url', inputmode:'url', placeholder:'https://' });
-    url.addEventListener('input', function(){ setHref(a, url.value.trim()); });
-    box.appendChild(url);
-    btnFields[k] = { box:box, lab:lab, url:url };
+    box.appendChild(inp);
+    var paste = el('button', { type:'button', 'class':'ed-btn ed-sub' }, 'コピーしたURLを貼り付け');
+    paste.addEventListener('click', function(){
+      if (!navigator.clipboard || !navigator.clipboard.readText) { inp.focus(); toast('入力欄を長押しして貼り付けてください'); return; }
+      navigator.clipboard.readText().then(function(t){
+        t = (t || '').trim();
+        if (!/^https?:\/\//i.test(t)) { toast('コピーした中身がURLではありません'); return; }
+        inp.value = t; inp.dispatchEvent(new Event('input')); toast(SHOP_NAMES[shop] + 'のURLを入れました');
+      }, function(){ inp.focus(); toast('入力欄を長押しして貼り付けてください'); });
+    });
+    box.appendChild(paste);
+    if (shop === 'amazon') {
+      var lab = el('label', { style:'display:flex; align-items:center; gap:10px; font-size:14px; color:var(--ink); margin-top:10px' });
+      var cb = el('input', { type:'checkbox', style:'width:22px; height:22px; accent-color:var(--orange)' });
+      cb.checked = data.amazonOn;
+      cb.addEventListener('change', function(){
+        data.amazonOn = cb.checked; applyShops(); save();
+        toast(cb.checked ? 'Amazonのボタンと参加表記を表示します' : 'Amazonのボタンと参加表記を外しました');
+      });
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode('Amazonのボタンと参加表記を使う'));
+      box.appendChild(lab);
+    }
+    shopFields[shop] = { box:box, inp:inp };
     sheet.appendChild(box);
   });
-  function refreshBtnFields(){
-    btns.forEach(function(a){
-      var f = btnFields[a.getAttribute('data-btn')];
-      if (document.activeElement !== f.lab) f.lab.value = getLabel(a);
-      if (document.activeElement !== f.url) f.url.value = a.getAttribute('href') || '';
-    });
-  }
 
   sheet.appendChild(el('h3', null, '商品画像'));
-  var pick2 = el('button', { type:'button', 'class':'ed-btn ed-main' }, '写真を選ぶ');
+  var pick2 = el('button', { type:'button', 'class':'ed-btn ed-main' }, 'アルバムから選ぶ');
   pick2.addEventListener('click', function(){ fileInput.click(); });
   sheet.appendChild(pick2);
   var del2 = el('button', { type:'button', 'class':'ed-btn ed-sub' }, '写真を外す');
@@ -728,28 +750,32 @@ html.lp-editing [data-edit]:focus, html.lp-editing [data-product]:focus{outline-
   sheet.appendChild(resetBtn);
   document.body.appendChild(sheet);
 
-  function openSheet(btnKey){
-    refreshBtnFields();
+  function openSheet(shop){
     sheet.classList.add('open');
-    if (btnKey && btnFields[btnKey]) {
-      var box = btnFields[btnKey].box;
-      box.classList.add('flash');
-      setTimeout(function(){ if (box.scrollIntoView) box.scrollIntoView({ block:'center' }); btnFields[btnKey].url.focus(); }, 260);
-      setTimeout(function(){ box.classList.remove('flash'); }, 1800);
+    if (shop && shopFields[shop]) {
+      var f = shopFields[shop];
+      f.box.classList.add('flash');
+      setTimeout(function(){ if (f.box.scrollIntoView) f.box.scrollIntoView({ block:'center' }); f.inp.focus(); }, 260);
+      setTimeout(function(){ f.box.classList.remove('flash'); }, 1800);
     }
   }
   function closeSheet(){ sheet.classList.remove('open'); }
 
-  /* --- 完成HTMLを作る --- */
+  /* --- 本番用HTMLを作る --- */
   function buildHtml(){
     var r = root.cloneNode(true);
-    [].slice.call(r.querySelectorAll('[data-editor-ui]')).forEach(function(n){ n.parentNode.removeChild(n); });
-    ['js','lp-editor','lp-editing'].forEach(function(c){ r.classList.remove(c); });
+    all('[data-editor-ui]', r).forEach(function(n){ n.parentNode.removeChild(n); });
+    if (!data.amazonOn) {
+      all('[data-shop="amazon"], [data-amazon]', r).forEach(function(n){ n.parentNode.removeChild(n); });
+      all('.sub', r).forEach(function(n){ n.textContent = n.textContent.replace('楽天市場・Amazonの', '楽天市場の'); });
+    }
+    all('.cta-pair', r).forEach(function(n){ n.classList.toggle('one', n.children.length === 1); });
+    ['js','lp-editor','lp-editing','no-amazon'].forEach(function(c){ r.classList.remove(c); });
     if (!r.getAttribute('class')) r.removeAttribute('class');
-    [].slice.call(r.querySelectorAll('[contenteditable]')).forEach(function(n){ n.removeAttribute('contenteditable'); n.removeAttribute('spellcheck'); });
-    [].slice.call(r.querySelectorAll('.reveal.in')).forEach(function(n){ n.classList.remove('in'); });
-    [].slice.call(r.querySelectorAll('.sticky.hide')).forEach(function(n){ n.classList.remove('hide'); });
-    [].slice.call(r.querySelectorAll('details[open]')).forEach(function(n){ n.removeAttribute('open'); });
+    all('[contenteditable]', r).forEach(function(n){ n.removeAttribute('contenteditable'); n.removeAttribute('spellcheck'); });
+    all('.reveal.in', r).forEach(function(n){ n.classList.remove('in'); });
+    all('.sticky.hide', r).forEach(function(n){ n.classList.remove('hide'); });
+    all('details[open]', r).forEach(function(n){ n.removeAttribute('open'); });
     if (data.product) {
       var t = r.querySelector('title');
       if (t) t.textContent = titleOriginal.split(PRODUCT_PH).join(data.product);
@@ -761,12 +787,14 @@ html.lp-editing [data-edit]:focus, html.lp-editing [data-product]:focus{outline-
   function checkBeforeCopy(r){
     var issues = [];
     var body = r.querySelector('body').cloneNode(true);
-    [].slice.call(body.querySelectorAll('script,style')).forEach(function(n){ n.parentNode.removeChild(n); });
+    all('script,style', body).forEach(function(n){ n.parentNode.removeChild(n); });
     var text = (r.querySelector('title') ? r.querySelector('title').textContent : '') + body.textContent;
     var left = (text.match(/【ここに|（ここに/g) || []).length;
     if (left) issues.push('未入力の目印が ' + left + ' か所残っています');
-    var bad = [].slice.call(r.querySelectorAll('a[data-btn]')).filter(function(a){ return !/^https?:\/\//i.test(a.getAttribute('href') || ''); }).length;
-    if (bad) issues.push('リンク先URLが入っていないボタンが ' + bad + ' つあります');
+    ['rakuten', 'amazon'].forEach(function(shop){
+      var bad = all('a[data-shop="' + shop + '"]', r).filter(function(a){ return !/^https?:\/\//i.test(a.getAttribute('href') || ''); }).length;
+      if (bad) issues.push(SHOP_NAMES[shop] + 'のURLが入っていません');
+    });
     var ng = text.match(NG);
     if (ng) issues.push('気をつけたい言葉：' + ng.filter(function(v, i, a){ return a.indexOf(v) === i; }).join('、'));
     return issues;
@@ -790,16 +818,14 @@ html.lp-editing [data-edit]:focus, html.lp-editing [data-product]:focus{outline-
   var bar = el('div', { 'class':'ed-bar', 'data-editor-ui':'' });
   var toggleBtn = el('button', { type:'button', 'class':'ed-btn ed-off', style:'white-space:pre-line' }, '編集モード\nOFF');
   toggleBtn.addEventListener('click', function(){ setEditing(!editing); toast(editing ? '編集モードにしました' : 'プレビューにしました'); });
-  var setBtn = el('button', { type:'button', 'class':'ed-btn ed-sub' }, '商品名・\nリンク・写真');
-  setBtn.style.whiteSpace = 'pre-line';
+  var setBtn = el('button', { type:'button', 'class':'ed-btn ed-sub', style:'white-space:pre-line' }, '商品名・\nリンク・写真');
   setBtn.addEventListener('click', function(){ sheet.classList.contains('open') ? closeSheet() : openSheet(); });
-  var copyBtn = el('button', { type:'button', 'class':'ed-btn ed-main' }, '完成HTMLを\nコピー');
-  copyBtn.style.whiteSpace = 'pre-line';
+  var copyBtn = el('button', { type:'button', 'class':'ed-btn ed-main', style:'white-space:pre-line' }, '本番用HTMLを\nコピー');
   copyBtn.addEventListener('click', function(){
     var b = buildHtml();
     var issues = checkBeforeCopy(b.doc);
     if (issues.length && !window.confirm(issues.join('\n') + '\n\nこのままコピーしますか？')) return;
-    copyText(b.html, '完成HTMLをコピーしました（' + Math.round(b.html.length / 1024) + 'KB）');
+    copyText(b.html, '本番用HTMLをコピーしました（' + Math.round(b.html.length / 1024) + 'KB）');
   });
   bar.appendChild(toggleBtn); bar.appendChild(setBtn); bar.appendChild(copyBtn);
   document.body.appendChild(bar);
@@ -809,7 +835,6 @@ html.lp-editing [data-edit]:focus, html.lp-editing [data-product]:focus{outline-
   applyAll();
   setEditing(true);
 
-  /* テスト用 */
   window.__lpEditor = { buildHtml:buildHtml, checkBeforeCopy:checkBeforeCopy, data:data, setEditing:setEditing };
 })();
 </script>
