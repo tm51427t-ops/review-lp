@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f3a5f">
-<title>（ここに使っているマットレス名を入れる）を使ってみた正直レビュー｜交替勤務・立ち仕事の人へ</title>
-<meta name="description" content="交替勤務・立ち仕事を続けてきた僕が、（ここに使っているマットレス名を入れる）を実際に使って感じたことを、良いところも気になるところも正直に書いています。※PRを含みます">
+<title>たみの正直レビュー｜交替勤務・立ち仕事の楽家事と暮らしの工夫</title>
+<meta name="description" content="疲れて帰った日の家事を、ひとつだけラクに。交替勤務の立ち仕事を約9年半続けてきたたみが、気になる道具のいいところも注意点も、そのまま書いています。※PRを含みます">
 <style>
 :root{
   --navy:#1f3a5f; --navy-soft:#eef2f7; --ink:#222a35; --sub:#5a6473; --line:#e3e7ee;
@@ -18,13 +18,11 @@ body{
   margin:0; background:#ffffff; color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
   font-size:16px; line-height:1.8;
-  padding-bottom:calc(84px + env(safe-area-inset-bottom));
 }
-img{max-width:100%; height:auto; display:block}
 a{color:var(--navy)}
 .wrap{max-width:600px; margin:0 auto; padding:0 20px}
 
-/* 1. PR表記バー */
+/* PR表記バー */
 .pr-bar{
   background:var(--orange-soft); border-bottom:1px solid #f3d6bd; color:var(--ink);
   font-size:14px; font-weight:700; text-align:center; padding:10px 16px; line-height:1.6;
@@ -33,35 +31,73 @@ a{color:var(--navy)}
 /* 黄色マーカー */
 .mk{background:linear-gradient(transparent 58%, var(--marker) 58%); font-weight:700; padding:0 2px}
 
-/* 2. ファーストビュー */
-.fv{background:var(--navy); color:#fff; padding:36px 0 32px}
+/* ファーストビュー */
+.fv{background:var(--navy); color:#fff; padding:28px 0 0; overflow:hidden}
+.fv .site{font-size:15px; font-weight:800; margin:0 0 14px}
 .fv .eyebrow{
   display:inline-block; font-size:13px; font-weight:700; letter-spacing:.04em;
-  border:1px solid rgba(255,255,255,.5); border-radius:999px; padding:2px 12px; margin-bottom:14px;
+  border:1px solid rgba(255,255,255,.5); border-radius:999px; padding:2px 12px; margin-bottom:12px;
 }
 .fv h1{font-size:26px; line-height:1.65; margin:0 0 16px; font-weight:800}
-/* ファーストビュー専用の強調：白文字＋オレンジ下線 */
 .fv-hl{color:#ffffff; font-weight:800; border-bottom:3px solid var(--orange); padding-bottom:2px}
-.fv .lead{font-size:16px; margin:0 0 20px; color:#e8edf4}
-.photo{
-  background:#ffffff; color:var(--sub); border-radius:var(--r); min-height:200px;
-  display:flex; align-items:center; justify-content:center; text-align:center; padding:20px;
-  font-size:14px; font-weight:700; border:2px dashed #c9d2de;
+.fv .lead{font-size:16px; margin:0 0 18px; color:#e8edf4}
+/* たみのイラストとふきだし */
+.hello{
+  display:flex; align-items:flex-end; gap:16px; background:#fbe4c4; border-radius:22px 22px 0 0; padding:18px 14px 0 10px;
 }
-.toc{background:#fff; color:var(--ink); border-radius:var(--r); padding:16px 18px; margin-top:18px}
-.toc p{margin:0 0 6px; font-weight:800; color:var(--navy); font-size:15px}
-.toc ol{margin:0; padding-left:1.3em}
-.toc a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line)}
+.hello img{display:block; width:54%; max-width:200px; height:auto; flex:none}
+.bubble{
+  position:relative; background:#fff; color:var(--ink); border-radius:18px; padding:12px 14px; margin-bottom:64px;
+  font-size:15px; font-weight:700; line-height:1.7;
+}
+.bubble::before{
+  content:""; position:absolute; left:-11px; bottom:20px; border:7px solid transparent; border-right-color:#fff; border-left-width:0; border-right-width:12px;
+}
 
 /* セクション共通 */
-section{padding:40px 0 8px}
+section{padding:36px 0 4px}
 .sec-label{color:var(--orange); font-weight:800; font-size:13px; letter-spacing:.08em; margin:0}
 h2{font-size:22px; line-height:1.5; margin:4px 0 18px; color:var(--navy); font-weight:800}
-h3{font-size:18px; line-height:1.5; margin:0 0 8px; color:var(--navy)}
+h3{font-size:18px; line-height:1.55; margin:0 0 8px; color:var(--navy)}
 p{margin:0 0 16px}
-.note{font-size:14px; color:var(--sub)}
 
-/* 3. 悩みチェックリスト */
+/* 記事カード */
+.card{
+  border:1px solid var(--line); border-radius:var(--r); padding:18px; margin-bottom:16px; background:#fff;
+  box-shadow:0 2px 10px rgba(31,58,95,.06);
+}
+.card.soon{background:#f9fafc; box-shadow:none}
+.pic{background:#fdf1df; border-radius:12px; margin-bottom:14px; display:flex; justify-content:center; padding:10px 0}
+.pic svg{display:block; width:180px; height:112px}
+.tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+.tag{
+  font-size:13px; font-weight:800; line-height:1.6; border-radius:999px; padding:2px 12px;
+  background:var(--navy-soft); color:var(--navy);
+}
+.tag.wait{background:var(--orange-soft); color:var(--orange-dark)}
+.card p{font-size:15px; margin:0 0 14px}
+.btn-read{
+  display:flex; align-items:center; justify-content:center; width:100%; min-height:52px;
+  background:var(--orange); color:#fff; font-size:16px; font-weight:800; text-decoration:none;
+  border-radius:999px; padding:10px 18px; line-height:1.4;
+  box-shadow:0 4px 0 var(--orange-dark);
+  -webkit-tap-highlight-color:transparent; transition:transform .1s, box-shadow .1s;
+}
+.btn-read:active{transform:translateY(3px); box-shadow:0 1px 0 var(--orange-dark)}
+.btn-shop{background:#fff; color:var(--navy); border:2px solid var(--navy); box-shadow:none}
+.btn-shop:active{transform:none; background:var(--navy-soft); box-shadow:none}
+.soon-text{
+  display:flex; align-items:center; justify-content:center; min-height:52px; border-radius:999px;
+  background:var(--navy-soft); color:var(--sub); font-size:15px; font-weight:800;
+}
+
+/* 運営者・約束 */
+.story{border-left:4px solid var(--orange); background:#fffaf5; border-radius:0 12px 12px 0; padding:16px 18px; margin:0 0 18px}
+.story .who{font-weight:800; color:var(--orange-dark); font-size:14px; margin-bottom:4px}
+.story p:last-child{margin-bottom:0}
+.me{display:flex; align-items:center; gap:12px; margin-bottom:12px}
+.me img{width:68px; height:68px; border-radius:50%; flex:none}
+.me b{font-size:17px; color:var(--navy); line-height:1.5}
 .checks{list-style:none; margin:0 0 22px; padding:0}
 .checks li{
   position:relative; background:var(--navy-soft); border-radius:12px;
@@ -71,788 +107,149 @@ p{margin:0 0 16px}
   content:"✓"; position:absolute; left:14px; top:14px; width:24px; height:24px; border-radius:6px;
   background:var(--navy); color:#fff; font-size:15px; line-height:24px; text-align:center;
 }
-.story{border-left:4px solid var(--orange); background:#fffaf5; border-radius:0 12px 12px 0; padding:16px 18px; margin:0 0 18px}
-.story .who{font-weight:800; color:var(--orange-dark); font-size:14px; margin-bottom:4px}
-.story p:last-child{margin-bottom:0}
 
-/* 4. 変わった3つ */
-.change{border:1px solid var(--line); border-radius:var(--r); padding:18px; margin-bottom:14px; background:#fff;
-  box-shadow:0 2px 10px rgba(31,58,95,.06)}
-.change .no{
-  display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%;
-  background:var(--orange); color:#fff; font-weight:800; font-size:16px; margin-bottom:8px;
-}
-.change p:last-child{margin-bottom:0}
-
-/* 注意書き（読める大きさで） */
-.caution{
-  background:#f6f7f9; border:1px solid var(--line); border-radius:12px; padding:12px 14px;
-  font-size:14px; line-height:1.7; color:var(--ink); margin:6px 0 18px;
-}
-.caution p{margin:0}
-
-/* 5. 正直レビュー */
-.review{border-radius:var(--r); padding:18px; margin-bottom:14px}
-.review.good{background:var(--navy-soft)}
-.review.bad{background:var(--orange-soft)}
-.review h3{display:flex; align-items:center; gap:8px}
-.review ul{margin:0; padding-left:1.2em}
-.review li{margin-bottom:8px}
-.review li:last-child{margin-bottom:0}
-.badge{font-size:12px; font-weight:800; color:#fff; border-radius:6px; padding:1px 8px}
-.good .badge{background:var(--navy)}
-.bad .badge{background:var(--orange-dark)}
-
-/* 6. Q&A */
-details.qa{border:1px solid var(--line); border-radius:12px; margin-bottom:10px; background:#fff; overflow:hidden}
-details.qa summary{
-  list-style:none; cursor:pointer; padding:16px 44px 16px 16px; font-weight:800; position:relative;
-  -webkit-tap-highlight-color:transparent;
-}
-details.qa summary::-webkit-details-marker{display:none}
-details.qa summary::before{content:"Q."; color:var(--orange); margin-right:6px}
-details.qa summary::after{
-  content:"+"; position:absolute; right:16px; top:50%; transform:translateY(-50%);
-  font-size:22px; color:var(--navy); font-weight:400;
-}
-details.qa[open] summary::after{content:"−"}
-details.qa .a{padding:0 16px 16px; border-top:1px dashed var(--line); padding-top:12px}
-details.qa .a::before{content:"A. "; color:var(--navy); font-weight:800}
-
-/* 7. CTAボタン */
-.cta{text-align:center; padding:22px 0 10px}
-.cta .pre{font-size:14px; font-weight:700; color:var(--navy); margin-bottom:8px}
-.btn-cta{
-  display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:60px;
-  background:var(--orange); color:#fff; font-size:18px; font-weight:800; text-decoration:none;
-  border-radius:999px; padding:12px 20px; line-height:1.4;
-  box-shadow:0 4px 0 var(--orange-dark), 0 8px 18px rgba(232,103,12,.25);
-  -webkit-tap-highlight-color:transparent; transition:transform .1s, box-shadow .1s;
-}
-.btn-cta:active{transform:translateY(3px); box-shadow:0 1px 0 var(--orange-dark)}
-.btn-cta .arrow{font-size:20px}
-.cta .sub{font-size:13px; color:var(--sub); margin:10px 0 0}
-.final{background:var(--navy-soft); border-radius:var(--r); padding:26px 18px 20px; margin:30px 0 10px; text-align:center}
-.final h2{margin-bottom:10px}
-
-/* 楽天・Amazonの2つ並びボタン */
-.cta-pair{display:grid; grid-template-columns:1fr 1fr; gap:10px}
-.cta-pair.one{grid-template-columns:1fr}
-.cta-pair .btn-cta{min-height:58px; font-size:15px; padding:10px 8px; gap:4px}
-.btn-amazon{background:var(--navy); box-shadow:0 4px 0 #142844, 0 8px 18px rgba(31,58,95,.25)}
-.btn-amazon:active{box-shadow:0 1px 0 #142844}
-footer .pr-tag{display:inline-block; font-weight:800; color:#fff; border:1px solid rgba(255,255,255,.6); border-radius:6px; padding:0 8px; margin:0 0 10px; font-size:13px}
-
-/* 追従ボタン */
-.sticky{
-  position:fixed; left:0; right:0; bottom:0; z-index:50;
-  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
-  background:rgba(255,255,255,.96); border-top:1px solid var(--line);
-  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-  transition:transform .25s ease;
-}
-.sticky .cta-pair{max-width:560px; margin:0 auto}
-.sticky .cta-pair .btn-cta{min-height:50px; font-size:14px}
-.sticky .btn-amazon{box-shadow:0 3px 0 #142844}
-.js .sticky.hide{transform:translateY(110%)}
-
-/* 8. フッター */
-footer{background:var(--navy); color:#e8edf4; padding:30px 0 26px; margin-top:40px; font-size:14px; line-height:1.8}
+/* フッター */
+footer{background:var(--navy); color:#e8edf4; padding:30px 0 calc(26px + env(safe-area-inset-bottom)); margin-top:32px; font-size:14px; line-height:1.8}
 footer h2{color:#fff; font-size:16px; margin:0 0 10px}
 footer ul{margin:0 0 18px; padding-left:1.2em}
 footer li{margin-bottom:6px}
-footer .copy{text-align:center; font-size:12px; color:#b9c4d3; margin:0}
+footer .pr-tag{display:inline-block; font-weight:800; color:#fff; border:1px solid rgba(255,255,255,.6); border-radius:6px; padding:0 8px; margin:0 0 10px; font-size:13px}
+footer .updated,footer .copy{text-align:center; font-size:13px; color:#c6d0dd; margin:0}
 
-/* ふわっと表示（JSが動く環境だけ） */
-.js .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease}
-.js .reveal.in{opacity:1; transform:none}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  .js .reveal{opacity:1; transform:none; transition:none}
-  .sticky{transition:none}
+  .btn-read{transition:none}
 }
-
-/* 商品画像（写真が入ったとき） */
-.photo.has-img{padding:0; border:0; background:none; min-height:0; overflow:hidden}
-.photo.has-img img{width:100%; height:auto; display:block; border-radius:var(--r)}
-
-/* ===== 編集モード（URLに ?edit を付けたときだけ使われる） ===== */
-html.lp-editor body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
-html.lp-editor .sticky{display:none}
-html.lp-editor .reveal{opacity:1 !important; transform:none !important}
-html.lp-editing [data-edit], html.lp-editing [data-product]{
-  outline:2px dashed var(--orange); outline-offset:2px; border-radius:4px;
-  background:rgba(255,241,118,.35); cursor:text; -webkit-user-select:text; user-select:text;
-}
-html.lp-editing .fv [data-edit], html.lp-editing .fv [data-product]{background:rgba(255,255,255,.12)}
-html.lp-editing a[data-shop]{outline:3px dashed var(--orange); outline-offset:3px}
-html.no-amazon [data-shop="amazon"], html.no-amazon [data-amazon]{display:none}
-html.no-amazon .cta-pair{grid-template-columns:1fr}
-html.lp-editing [data-edit]:focus, html.lp-editing [data-product]:focus{outline-style:solid; background:#fff8c4; color:var(--ink)}
-.ed-banner{background:var(--orange); color:#fff; font-size:14px; font-weight:700; text-align:center; padding:8px 14px; line-height:1.6}
-.ed-photo-tools{display:flex; gap:8px; margin-top:10px}
-.ed-photo-tools button{flex:1}
-.ed-bar{
-  position:fixed; left:0; right:0; bottom:0; z-index:100; background:var(--navy);
-  padding:8px 10px calc(8px + env(safe-area-inset-bottom)); display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;
-  box-shadow:0 -4px 16px rgba(0,0,0,.18);
-}
-.ed-btn{
-  min-height:52px; border:0; border-radius:12px; font-family:inherit; font-size:14px; font-weight:800; line-height:1.3;
-  cursor:pointer; padding:6px; -webkit-tap-highlight-color:transparent;
-}
-.ed-btn:active{transform:scale(.97)}
-.ed-on{background:var(--orange); color:#fff}
-.ed-off{background:#fff; color:var(--navy)}
-.ed-sub{background:#eef2f7; color:var(--navy)}
-.ed-main{background:var(--orange); color:#fff}
-.ed-ghost{background:#fff; color:#b5462f; border:1px solid #e8cfc8}
-.ed-sheet{
-  position:fixed; left:0; right:0; bottom:0; z-index:110; background:#fff; color:var(--ink);
-  border-radius:18px 18px 0 0; box-shadow:0 -8px 30px rgba(0,0,0,.25);
-  max-height:78vh; overflow:auto; padding:16px 16px calc(16px + env(safe-area-inset-bottom));
-  transform:translateY(105%); transition:transform .25s ease;
-}
-.ed-sheet.open{transform:none}
-.ed-sheet h2{font-size:17px; margin:0 0 10px; color:var(--navy)}
-.ed-sheet h3{font-size:15px; margin:16px 0 6px; color:var(--navy)}
-.ed-sheet label{display:block; font-size:13px; font-weight:700; color:var(--sub); margin:8px 0 4px}
-.ed-sheet input[type=text], .ed-sheet input[type=url]{
-  width:100%; font-size:16px; padding:11px; border:1px solid var(--line); border-radius:10px; font-family:inherit; color:var(--ink);
-}
-.ed-sheet input:focus{outline:2px solid var(--orange); border-color:var(--orange)}
-.ed-sheet .ed-btn{width:100%; margin-top:8px}
-.ed-sheet .ed-box{border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-top:8px}
-.ed-sheet .ed-box.flash{border-color:var(--orange); box-shadow:0 0 0 3px rgba(232,103,12,.25)}
-.ed-close{position:sticky; top:-16px; display:flex; justify-content:space-between; align-items:center; background:#fff; padding:4px 0 8px; z-index:1}
-.ed-close button{width:auto !important; min-height:40px; padding:0 16px; margin:0 !important}
-.ed-toast{
-  position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:120;
-  transform:translateX(-50%) translateY(16px); opacity:0; pointer-events:none;
-  background:#222a35; color:#fff; padding:11px 20px; border-radius:999px; font-size:14px; font-weight:700;
-  transition:opacity .2s, transform .2s; max-width:92vw; text-align:center;
-}
-.ed-toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
 
-<!-- 1. PR表記バー（ページの最上部） -->
-<div class="pr-bar" role="note">※本ページはプロモーション（PR）が含まれています</div>
+<!-- PR表記バー（ページの最上部） -->
+<div class="pr-bar" role="note">#PR　※本ページにはプロモーション（PR）が含まれています</div>
 
-<!-- 2. ファーストビュー -->
-<header class="fv" id="top">
+<!-- ファーストビュー -->
+<header class="fv">
   <div class="wrap">
-    <span class="eyebrow">交替勤務・立ち仕事を続けてきた人へ</span>
-    <h1>早番、遅番、夜勤明け。<br><span class="fv-hl">横になる時間くらい、</span><br><span class="fv-hl">心地よくいたい。</span></h1>
-    <p class="lead">同じように現場で踏ん張ってきた僕が、<span data-product>（ここに使っているマットレス名を入れる）</span>を実際に使って感じたことを、良いところも気になるところも正直に書きます。</p>
-    <!-- 商品画像に差し替えるときは、下の div を <img src="画像のURL" alt="（ここに使っているマットレス名を入れる）"> に置き換える -->
-    <div class="photo" data-photo>【ここに商品画像を入れる】</div>
-    <nav class="toc" aria-label="このページでわかること">
-      <p>このページでわかること</p>
-      <ol>
-        <li><a href="#change">使ってみて変わった3つのこと</a></li>
-        <li><a href="#review">正直に気になったところ</a></li>
-        <li><a href="#qa">よくある疑問</a></li>
-      </ol>
-    </nav>
+    <p class="site">たみの正直レビュー</p>
+    <span class="eyebrow">交替勤務・立ち仕事の楽家事と暮らしの工夫</span>
+    <h1>疲れて帰った日の家事、<br><span class="fv-hl">ひとつだけ</span><br><span class="fv-hl">ラクにしよう。</span></h1>
+    <p class="lead">洗濯物の山とか、五徳の油汚れとか。見ただけで、ため息が出る日ってありますよね。そんな手間がひとつ減りそうな道具を、注意点もそのまま書いて紹介しています。</p>
+    <div class="hello">
+      <img src="tami.webp" alt="うれし涙をうかべて、こぶしをにぎる たみ のイラスト" width="460" height="584">
+      <div class="bubble">おつかれさま。<br>たみです。<br>ゆっくり<br>見ていってね。</div>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
 
-  <!-- 3. 悩み共感パート -->
-  <section id="worry" class="reveal">
-    <p class="sec-label">WORRY</p>
-    <h2>こんなこと、ありませんか？</h2>
-    <p>交替勤務や立ち仕事を続けていると、こういう小さな引っかかりが、毎日少しずつ積み重なっていく。</p>
-    <ul class="checks">
-      <li><span data-edit="e01">【ここに悩み①を入れる（例：夜勤明けに横になっても、なかなか寝つけない）】</span></li>
-      <li><span data-edit="e02">【ここに悩み②を入れる（例：一日立ちっぱなしで、帰るころには足が重い）】</span></li>
-      <li><span data-edit="e03">【ここに悩み③を入れる（例：休みの日に長く寝ても、起きたときの気分が晴れない）】</span></li>
-    </ul>
-    <div class="story">
-      <div class="who">僕の場合</div>
-      <p><span data-edit="e04">【ここに当時の体験談を入れる（いつ・どんな勤務のあとで・どう困っていたか。実際にあったことだけを書く）】</span></p>
-      <p><span class="mk"><span data-edit="e05">【ここに一番伝えたい一文を入れる（例：寝る時間は削れないから、せめて寝る場所を見直そうと思った）】</span></span></p>
-    </div>
-    <p>そこで試してみたのが、<strong><span data-product>（ここに使っているマットレス名を入れる）</span></strong>でした。</p>
-  </section>
-
-  <!-- 4. 変わった3つの体験 -->
-  <section id="change" class="reveal">
-    <p class="sec-label">CHANGE</p>
-    <h2>使ってみて、変わった3つのこと</h2>
-    <p class="note">使い方や体格、生活リズムによって感じ方はちがいます。ここに書くのは、あくまで僕の場合の話です。</p>
-
-    <div class="change">
-      <div class="no">1</div>
-      <h3><span data-edit="e06">【ここに変わったこと①を入れる（例：横になったときの寝心地が快適になった）】</span></h3>
-      <p><span data-edit="e07">【ここに具体的な場面を入れる（例：どの勤務のあと、どんなふうに感じたか）】</span></p>
-      <p><span class="mk"><span data-edit="e08">【ここに①で一番伝えたい一文を入れる】</span></span></p>
-    </div>
-
-    <div class="change">
-      <div class="no">2</div>
-      <h3><span data-edit="e09">【ここに変わったこと②を入れる（例：寝返りが打ちやすくなった）】</span></h3>
-      <p><span data-edit="e10">【ここに具体的な場面を入れる】</span></p>
-      <p><span class="mk"><span data-edit="e11">【ここに②で一番伝えたい一文を入れる】</span></span></p>
-    </div>
-
-    <div class="change">
-      <div class="no">3</div>
-      <h3><span data-edit="e12">【ここに変わったこと③を入れる（例：お気に入りの空間でリラックスできるようになった）】</span></h3>
-      <p><span data-edit="e13">【ここに具体的な場面を入れる】</span></p>
-      <p><span class="mk"><span data-edit="e14">【ここに③で一番伝えたい一文を入れる】</span></span></p>
-    </div>
-
-    <div class="caution">
-      <p>※個人の感想であり、使用感には個人差があります。</p>
-      <p>※本商品は医薬品・医療機器ではありません。</p>
-    </div>
-
-    <!-- 本文途中のボタン（1つ目） -->
-    <div class="cta">
-      <p class="pre">サイズや素材を見てみたい人は</p>
-      <div class="cta-pair">
-        <a class="btn-cta" data-shop="rakuten" href="（ここに楽天アフィリエイトURLを入れる）" target="_blank" rel="sponsored noopener">楽天市場で詳細を見る<span class="arrow" aria-hidden="true">›</span></a>
-        <a class="btn-cta btn-amazon" data-shop="amazon" href="（ここにAmazonアソシエイトURLを入れる）" target="_blank" rel="sponsored noopener">Amazonで詳細を見る<span class="arrow" aria-hidden="true">›</span></a>
-      </div>
-      <p class="sub">※楽天市場・Amazonの商品ページに移動します</p>
-    </div>
-  </section>
-
-  <!-- 5. 正直レビュー -->
-  <section id="review" class="reveal">
+  <!-- レビュー記事一覧 -->
+  <section id="reviews">
     <p class="sec-label">REVIEW</p>
-    <h2>正直レビュー</h2>
-    <p>合う人、合わない人がいるものだからこそ、気になったところも隠さず書いておきます。</p>
+    <h2>レビュー記事一覧</h2>
 
-    <div class="review good">
-      <h3><span class="badge">GOOD</span>良かったところ</h3>
-      <ul>
-        <li><span data-edit="e15">【ここに良かったところ①を入れる】</span></li>
-        <li><span data-edit="e16">【ここに良かったところ②を入れる】</span></li>
-        <li><span data-edit="e17">【ここに良かったところ③を入れる】</span></li>
-      </ul>
-    </div>
-
-    <div class="review bad">
-      <h3><span class="badge">BAD</span>気になったところ</h3>
-      <ul>
-        <li><span data-edit="e18">【ここに気になったところ①を入れる（例：思っていたより重くて、動かすのが大変）】</span></li>
-        <li><span data-edit="e19">【ここに気になったところ②を入れる（例：届いてすぐは、においが少し気になった）】</span></li>
-      </ul>
-    </div>
-
-    <div class="review bad">
-      <h3><span class="badge">注意</span>こんな人には向かないかも</h3>
-      <ul>
-        <li><span data-edit="e20">【ここに向かない人①を入れる（例：できるだけ価格を抑えたい人）】</span></li>
-        <li><span data-edit="e21">【ここに向かない人②を入れる（例：やわらかめの寝心地が好きな人）】</span></li>
-        <li><span data-edit="e22">【ここに向かない人③を入れる（例：置き場所や収納スペースが限られている人）】</span></li>
-      </ul>
-    </div>
-
-    <div class="caution">
-      <p>※個人の感想であり、使用感には個人差があります。</p>
-      <p>※本商品は医薬品・医療機器ではありません。</p>
-    </div>
-  </section>
-
-  <!-- 6. よくある疑問Q&A -->
-  <section id="qa" class="reveal">
-    <p class="sec-label">Q&amp;A</p>
-    <h2>よくある疑問</h2>
-    <details class="qa">
-      <summary><span data-edit="e23">【ここに疑問①を入れる（例：夜勤明けの昼間でも使いやすい？）】</span></summary>
-      <div class="a"><span data-edit="e24">【ここに答え①を入れる（実際に使った範囲のことだけ）】</span></div>
-    </details>
-    <details class="qa">
-      <summary><span data-edit="e25">【ここに疑問②を入れる（例：手入れや置き場所はどうしてる？）】</span></summary>
-      <div class="a"><span data-edit="e26">【ここに答え②を入れる】</span></div>
-    </details>
-    <details class="qa">
-      <summary><span data-edit="e27">【ここに疑問③を入れる（例：サイズや種類はどれを選んだ？）】</span></summary>
-      <div class="a"><span data-edit="e28">【ここに答え③を入れる】</span></div>
-    </details>
-    <p class="note">価格・サイズ・在庫は変わることがあるので、最新の情報は各ショップの商品ページで確かめてください。</p>
-  </section>
-
-  <!-- 7. 一番下のボタン（2つ目） -->
-  <div class="final reveal" id="final-cta">
-    <h2>気になった人へ</h2>
-    <p>仕事は簡単に変えられなくても、休む時間の過ごし方なら、自分で選べる。<br><span class="mk">合いそうだと思ったら、まずは詳細だけでも見てみてください。</span></p>
-    <div class="cta">
-      <div class="cta-pair">
-        <a class="btn-cta" data-shop="rakuten" href="（ここに楽天アフィリエイトURLを入れる）" target="_blank" rel="sponsored noopener">楽天市場で詳細を見る<span class="arrow" aria-hidden="true">›</span></a>
-        <a class="btn-cta btn-amazon" data-shop="amazon" href="（ここにAmazonアソシエイトURLを入れる）" target="_blank" rel="sponsored noopener">Amazonで詳細を見る<span class="arrow" aria-hidden="true">›</span></a>
+    <!-- ===== 記事：ハンガー ===== -->
+    <article class="card">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 180 112" fill="none" stroke="#5b4130" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14h140"/><path d="M90 30c0-7 9-6 9-12 0-5-6-8-10-4"/><path d="M90 30 58 46M90 30l32 16"/><path d="M66 42 42 56l10 18 12-6v34h52V68l12 6 10-18-24-14c-4 9-11 13-24 13s-20-4-24-13z" fill="#f9c89b"/><path d="M78 74h24" stroke="#e8670c"/><path d="M148 52v10M143 57h10M30 34v10M25 39h10" stroke="#e8670c"/></svg></div>
+      <div class="tags">
+        <span class="tag">洗濯物を畳まない収納</span>
       </div>
-      <p class="sub">※楽天市場・Amazonの商品ページに移動します</p>
-    </div>
-  </div>
+      <h3>HaLotus（ハロータス）すべらないアーチハンガー｜買う前に確認したい3つのこと</h3>
+      <p>取り込んだ洗濯物、もう畳む気力がない。そんな日に、干したまましまえるハンガーの話です。フックが回らないところなど、気になる点も正直に書きました。</p>
+      <a class="btn-read" href="halotus-hanger.html">#PR 記事を読む ›</a>
+    </article>
 
-  <!-- 他のレビュー記事へのリンクカード -->
-  <section id="other-reviews">
-    <p class="sec-label">OTHER</p>
-    <h2>ほかの記事</h2>
-    <a class="change" href="halotus-hanger.html" style="display:block; text-decoration:none; color:inherit">
-      <h3>HaLotusのすべらないアーチハンガー｜買う前に確認したい3つのこと</h3>
-      <p>洗濯物を畳む気力が残っていない日に。干したまましまえるハンガーの特徴と、向かない人もまとめました。</p>
-      <p style="color:var(--orange-dark); font-weight:800">#PR　記事を読む ›</p>
-    </a>
-    <a class="change" href="yamasen-ih.html" style="display:block; text-decoration:none; color:inherit">
-      <h3>山善の卓上1口IH｜買う前に確認したい3つのこと</h3>
-      <p>クタクタな日のコンロ掃除をラクにしたい人へ。1000Wと1400Wの違いと、向かない人もまとめました。</p>
-      <p style="color:var(--orange-dark); font-weight:800">#PR　記事を読む ›</p>
-    </a>
+    <!-- ===== 記事：卓上IH ===== -->
+    <article class="card">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 180 112" fill="none" stroke="#5b4130" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="82" width="112" height="20" rx="8" fill="#fff"/><path d="M50 82h80" stroke="#1f3a5f"/><circle cx="130" cy="92" r="3" fill="#e8670c" stroke="none"/><path d="M48 92h34"/><path d="M56 46h68v24a10 10 0 0 1-10 10H66a10 10 0 0 1-10-10z" fill="#f08a5d"/><path d="M50 46h80"/><path d="M60 46c2-10 14-14 30-14s28 4 30 14" fill="#fff"/><path d="M86 30h8"/><path d="M56 58H44M124 58h12"/><path d="M74 20c-5-5 5-8 0-14M106 20c-5-5 5-8 0-14" stroke="#c9a37d"/></svg></div>
+      <div class="tags">
+        <span class="tag">キッチン・コンロ掃除の時短</span>
+      </div>
+      <h3>山善の卓上1口IH（EER-S100／YEN-S140）｜買う前に確認したい3つのこと</h3>
+      <p>ごはんは作れても、五徳を洗う元気はない。そんな日に気になる、平らな卓上IHの話です。1000Wと1400Wのちがいや、タイマーがないこと、使えない鍋のことも書きました。</p>
+      <a class="btn-read" href="yamasen-ih.html">#PR 記事を読む ›</a>
+    </article>
+
+    <!-- ===== 記事：洗濯・洗剤（記事は準備中） =====
+         beatwash.html ができたら、次の3つを直す
+         1. 記事準備中 のタグの行を消す
+         2. 要約の まとめる予定です を まとめました に変える
+         3. 下のボタンの行を、この行に差し替える
+            <a class="btn-read" href="beatwash.html">#PR 記事を読む ›</a>
+    -->
+    <article class="card">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 180 112" fill="none" stroke="#5b4130" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="56" y="10" width="68" height="92" rx="10" fill="#fff"/><path d="M56 30h68"/><circle cx="68" cy="20" r="3" fill="#e8670c" stroke="none"/><path d="M98 20h16"/><circle cx="90" cy="65" r="24" fill="#cfe3f2"/><path d="M68 68c7-7 13 6 22 0s14 5 22-1" stroke="#1f3a5f"/><circle cx="142" cy="34" r="8" fill="#fff"/><circle cx="156" cy="56" r="5" fill="#fff"/><circle cx="36" cy="44" r="6" fill="#fff"/><path d="M24 74c0-6 10-6 10 0 0-6 10-6 10 0 0 7-10 13-10 13s-10-6-10-13z" fill="#f08a5d" stroke="none"/></svg></div>
+      <div class="tags">
+        <span class="tag">洗濯・洗剤の計量ミス対策</span>
+        <span class="tag wait">記事準備中</span>
+      </div>
+      <h3>日立ビートウォッシュ（洗剤自動投入モデル）｜計量ストレスを減らす前に確認したい注意点</h3>
+      <p>いい柔軟剤なのに匂いがしない。急いでいて、つい入れすぎた。そんな日を減らしたい人へ。使える洗剤や置けるサイズなど、買う前に見ておきたい点をまとめる予定です。</p>
+      <a class="btn-read btn-shop" href="https://a.r10.to/h5937H" target="_blank" rel="noopener noreferrer sponsored">#PR 楽天市場で商品を見る ›</a>
+    </article>
+
+    <!-- ===== 記事：マットレス（準備中） =====
+         mattress.html が完成したら、次の4つを直す
+         1. class="card soon" を class="card" に変える
+         2. 準備中（近日公開） のタグの行を消す
+         3. 要約の まとめる予定です を まとめました に変える
+         4. 下の soon-text の行を、この行に差し替える
+            <a class="btn-read" href="mattress.html">#PR 記事を読む ›</a>
+    -->
+    <article class="card soon">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 180 112" fill="none" stroke="#5b4130" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 34v68M152 62v40M28 88h124"/><path d="M28 66h112a12 12 0 0 1 12 12v10H28z" fill="#cfe3f2"/><rect x="34" y="48" width="38" height="20" rx="9" fill="#fff"/><path d="M80 66c12-10 50-10 66 2" fill="#cfe3f2"/><path d="M128 14a16 16 0 1 0 14 24 13 13 0 0 1-14-24z" fill="#f9d48a"/><path d="M92 24h10l-10 12h10M74 14h7l-7 9h7" stroke="#e8670c"/></svg></div>
+      <div class="tags">
+        <span class="tag">睡眠・寝具選び</span>
+        <span class="tag wait">準備中（近日公開）</span>
+      </div>
+      <h3>交替勤務・立ち仕事の人向け｜快眠マットレス選びで確認したい正直な基準</h3>
+      <p>そろそろ寝具を見直したいな、という人へ。硬さの感じ方や重さ、手入れの手間など、買ってから困らないための見どころをまとめる予定です。</p>
+      <div class="soon-text">もう少し待っててね</div>
+    </article>
+  </section>
+
+  <!-- 運営者 -->
+  <section id="about">
+    <p class="sec-label">ABOUT</p>
+    <h2>書いている人</h2>
+    <div class="story">
+      <div class="me">
+        <img src="tami-icon.webp" alt="" width="200" height="200">
+        <b>はじめまして、たみです。</b>
+      </div>
+      <p>僕は約9年半、交替勤務の立ち仕事をしてきました。</p>
+      <p>疲れている日って、家事のちょっとした手間がやけに重く感じませんか。だから僕は、<span class="mk">気合でがんばるより、手間をひとつ減らせる道具</span>を探しています。</p>
+    </div>
+  </section>
+
+  <!-- 約束 -->
+  <section id="policy">
+    <p class="sec-label">POLICY</p>
+    <h2>ここで約束していること</h2>
+    <ul class="checks">
+      <li>いいところだけじゃなく、向かない人のことも書きます</li>
+      <li>使っていない商品は、使っていないと書きます</li>
+      <li>大げさな言葉や、うその実績は書きません</li>
+    </ul>
   </section>
 
 </main>
 
-<!-- 8. フッター（注釈・免責事項） -->
+<!-- フッター -->
 <footer>
   <div class="wrap">
     <p class="pr-tag">#PR</p>
     <h2>このページについて</h2>
     <ul>
-      <li>※本ページはプロモーション（PR）が含まれています。当ページは楽天アフィリエイトを利用しており、紹介した商品が購入された場合に報酬を受け取ることがあります。</li>
-      <li data-amazon>※Amazonのアソシエイトとして、<span data-site>【ここにサイト名を入れる】</span>は適格販売により収入を得ています。</li>
-      <li>※個人の感想であり、使用感には個人差があります。</li>
-      <li>※本商品は医薬品・医療機器ではありません。</li>
-      <li>※体調に不安がある方は、医師などの専門家にご相談ください。</li>
-      <li>※価格・仕様・在庫などは掲載時点と異なる場合があります。最新の情報はリンク先の商品ページでご確認ください。</li>
+      <li>※本ページにはプロモーション（PR）が含まれています。当サイトは楽天アフィリエイトおよびAmazonアソシエイト・プログラムを利用しており、紹介した商品が購入された場合に報酬を受け取ることがあります。</li>
+      <li>※Amazonのアソシエイトとして、たみは適格販売により収入を得ています。</li>
+      <li>※各記事の製品説明は、公開されている製品情報と購入者レビューをもとにまとめたものです。使い勝手の感じ方には個人差があります。</li>
+      <li>※価格・仕様・在庫状況は掲載時点と異なる場合があります。最新の情報はリンク先の商品ページでご確認ください。</li>
     </ul>
-    <p class="copy">© <span data-site>【ここにサイト名を入れる】</span></p>
+    <p class="updated">更新日：2026年12月</p>
+    <p class="copy">© たみの正直レビュー</p>
   </div>
 </footer>
 
-<!-- 画面下部の追従ボタン（3つ目） -->
-<div class="sticky" id="sticky">
-  <div class="cta-pair">
-        <a class="btn-cta" data-shop="rakuten" href="（ここに楽天アフィリエイトURLを入れる）" target="_blank" rel="sponsored noopener">楽天市場で詳細を見る<span class="arrow" aria-hidden="true">›</span></a>
-        <a class="btn-cta btn-amazon" data-shop="amazon" href="（ここにAmazonアソシエイトURLを入れる）" target="_blank" rel="sponsored noopener">Amazonで詳細を見る<span class="arrow" aria-hidden="true">›</span></a>
-      </div>
-</div>
-
-<script>
-(function(){
-  'use strict';
-  if (!('IntersectionObserver' in window)) return;
-  document.documentElement.classList.add('js');
-
-  // ふわっと表示
-  var reveals = document.querySelectorAll('.reveal');
-  var ro = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if (en.isIntersecting) { en.target.classList.add('in'); ro.unobserve(en.target); }
-    });
-  }, { rootMargin:'0px 0px -10% 0px' });
-  Array.prototype.forEach.call(reveals, function(el){ ro.observe(el); });
-
-  // 追従ボタン：ファーストビューと一番下のボタンが見えている間は隠す
-  var sticky = document.getElementById('sticky');
-  var fvVisible = true, finalVisible = false;
-  function update(){ sticky.classList.toggle('hide', fvVisible || finalVisible); }
-  var so = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if (en.target.id === 'top') fvVisible = en.isIntersecting;
-      if (en.target.id === 'final-cta') finalVisible = en.isIntersecting;
-    });
-    update();
-  });
-  so.observe(document.getElementById('top'));
-  so.observe(document.getElementById('final-cta'));
-  update();
-})();
-</script>
-<script>
-/* ===== 編集機能：URLの最後に ?edit を付けて開いたときだけ動く ===== */
-(function(){
-  'use strict';
-  var params;
-  try { params = new URLSearchParams(location.search); } catch(e) { return; }
-  if (!params.has('edit')) return;
-
-  var KEY = 'reviewLpEdit.v1';
-  var IMG_KEY = 'reviewLpEdit.v1.img';
-  var PRODUCT_PH = '（ここに使っているマットレス名を入れる）';
-  var SITE_PH = '【ここにサイト名を入れる】';
-  var SHOP_NAMES = { rakuten:'楽天市場', amazon:'Amazon' };
-  var NG = /治る|治った|治す|疲労回復|不眠(?:が|を)?解消|絶対|[1１][0０][0０]\s*[%％]|日本一|最安値?|必ず|最強|効く|効いた|自律神経|血行|今だけ|期間限定/g;
-
-  var root = document.documentElement;
-  var all = function(sel, base){ return [].slice.call((base || document).querySelectorAll(sel)); };
-  var edits = all('[data-edit]');
-  var products = all('[data-product]');
-  var sites = all('[data-site]');
-  var shopBtns = all('a[data-shop]');
-  var photo = document.querySelector('[data-photo]');
-  var photoOriginal = photo ? photo.innerHTML : '';
-  var titleOriginal = document.title;
-
-  var data = { product:'', site:'', texts:{}, shops:{ rakuten:'', amazon:'' }, amazonOn:true };
-  try {
-    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (saved && typeof saved === 'object') {
-      if (typeof saved.product === 'string') data.product = saved.product;
-      if (typeof saved.site === 'string') data.site = saved.site;
-      if (saved.texts && typeof saved.texts === 'object') data.texts = saved.texts;
-      if (saved.shops && typeof saved.shops === 'object') {
-        data.shops.rakuten = saved.shops.rakuten || '';
-        data.shops.amazon = saved.shops.amazon || '';
-      }
-      if (typeof saved.amazonOn === 'boolean') data.amazonOn = saved.amazonOn;
-      /* 前の版で入れた楽天URLを引きつぐ */
-      if (!data.shops.rakuten && saved.btns) {
-        var old = saved.btns.b1 || saved.btns.b2 || saved.btns.b3;
-        if (old && old.href) data.shops.rakuten = old.href;
-      }
-    }
-  } catch(e) {}
-  var image = '';
-  try { image = localStorage.getItem(IMG_KEY) || ''; } catch(e) {}
-
-  var saveTimer;
-  function save(){
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(function(){
-      try { localStorage.setItem(KEY, JSON.stringify(data)); }
-      catch(e) { toast('保存できませんでした（容量がいっぱいかも）'); }
-    }, 250);
-  }
-
-  /* --- 小さな部品 --- */
-  function el(tag, attrs, text){
-    var e = document.createElement(tag);
-    if (attrs) Object.keys(attrs).forEach(function(k){ e.setAttribute(k, attrs[k]); });
-    if (text != null) e.textContent = text;
-    return e;
-  }
-  var toastEl = el('div', { 'class':'ed-toast', 'data-editor-ui':'' });
-  document.body.appendChild(toastEl);
-  var toastTimer;
-  function toast(msg){
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
-  }
-
-  /* --- 写真 --- */
-  function showImage(url){
-    if (!photo) return;
-    photo.innerHTML = '';
-    if (url) {
-      photo.classList.add('has-img');
-      photo.appendChild(el('img', { src:url, alt:(data.product || '商品画像') }));
-    } else {
-      photo.classList.remove('has-img');
-      photo.innerHTML = photoOriginal;
-    }
-  }
-  function resizeImage(file, done){
-    var fr = new FileReader();
-    fr.onload = function(){
-      var im = new Image();
-      im.onload = function(){
-        var max = 1200;
-        var sc = Math.min(1, max / Math.max(im.naturalWidth, 1));
-        var c = document.createElement('canvas');
-        c.width = Math.round(im.naturalWidth * sc);
-        c.height = Math.round(im.naturalHeight * sc);
-        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-        done(c.toDataURL('image/jpeg', 0.82));
-      };
-      im.onerror = function(){ toast('この写真は読み込めませんでした'); };
-      im.src = fr.result;
-    };
-    fr.readAsDataURL(file);
-  }
-  var fileInput = el('input', { type:'file', accept:'image/*', 'data-editor-ui':'', style:'display:none' });
-  document.body.appendChild(fileInput);
-  fileInput.addEventListener('change', function(){
-    var f = fileInput.files && fileInput.files[0];
-    if (!f) return;
-    resizeImage(f, function(url){
-      image = url;
-      showImage(url);
-      try { localStorage.setItem(IMG_KEY, url); toast('写真を入れました'); }
-      catch(e) { toast('写真は表示しましたが、大きすぎて保存できませんでした'); }
-    });
-    fileInput.value = '';
-  });
-  function removeImage(){
-    image = '';
-    try { localStorage.removeItem(IMG_KEY); } catch(e) {}
-    showImage('');
-    toast('写真を外しました');
-  }
-
-  /* --- 保存内容を画面に反映 --- */
-  function applyProduct(except){
-    products.forEach(function(p){ if (p !== except) p.textContent = data.product || PRODUCT_PH; });
-    if (photo) { var im = photo.querySelector('img'); if (im) im.alt = data.product || '商品画像'; }
-  }
-  function applySite(except){
-    sites.forEach(function(p){ if (p !== except) p.textContent = data.site || SITE_PH; });
-  }
-  function applyShops(){
-    shopBtns.forEach(function(a){
-      var u = data.shops[a.getAttribute('data-shop')];
-      if (u) a.setAttribute('href', u);
-    });
-    root.classList.toggle('no-amazon', !data.amazonOn);
-  }
-  function applyAll(){
-    edits.forEach(function(e){
-      var v = data.texts[e.getAttribute('data-edit')];
-      if (typeof v === 'string' && v !== '') e.textContent = v;
-    });
-    if (data.product) applyProduct();
-    if (data.site) applySite();
-    applyShops();
-    if (image) showImage(image);
-  }
-
-  /* --- 編集モード --- */
-  var editing = false;
-  var banner = el('div', { 'class':'ed-banner', 'data-editor-ui':'' }, '編集モード：点線の部分をタップすると書き換えられます');
-  var editables = edits.concat(products, sites);
-  function setEditable(node, on){
-    if (on) {
-      node.setAttribute('contenteditable', 'plaintext-only');
-      if (node.contentEditable !== 'plaintext-only') node.setAttribute('contenteditable', 'true');
-      node.setAttribute('spellcheck', 'false');
-    } else {
-      node.removeAttribute('contenteditable');
-      node.removeAttribute('spellcheck');
-    }
-  }
-  function setEditing(on){
-    editing = on;
-    root.classList.toggle('lp-editing', on);
-    editables.forEach(function(n){ setEditable(n, on); });
-    if (on) {
-      all('details.qa').forEach(function(d){ d.open = true; });
-      if (!banner.parentNode) document.body.insertBefore(banner, document.body.firstChild);
-    } else if (banner.parentNode) {
-      banner.parentNode.removeChild(banner);
-    }
-    photoTools.style.display = on ? '' : 'none';
-    toggleBtn.textContent = on ? '編集モード\nON' : '編集モード\nOFF';
-    toggleBtn.className = 'ed-btn ' + (on ? 'ed-on' : 'ed-off');
-  }
-
-  editables.forEach(function(n){
-    n.addEventListener('input', function(){
-      if (n.hasAttribute('data-product')) {
-        data.product = n.textContent.trim();
-        applyProduct(n);
-        productInput.value = data.product;
-      } else if (n.hasAttribute('data-site')) {
-        data.site = n.textContent.trim();
-        applySite(n);
-        siteInput.value = data.site;
-      } else {
-        data.texts[n.getAttribute('data-edit')] = n.textContent;
-      }
-      save();
-    });
-    n.addEventListener('keydown', function(e){
-      if (e.key === 'Enter') { e.preventDefault(); n.blur(); }
-    });
-    n.addEventListener('paste', function(e){
-      if (!editing) return;
-      e.preventDefault();
-      var t = (e.clipboardData || window.clipboardData).getData('text').replace(/\s*\n\s*/g, ' ');
-      document.execCommand('insertText', false, t);
-    });
-  });
-
-  /* 編集中は、ボタンを押すとURLの設定を開く。Q&Aは開閉しない */
-  document.addEventListener('click', function(e){
-    if (!editing) return;
-    var a = e.target.closest && e.target.closest('a[data-shop]');
-    if (a) { e.preventDefault(); openSheet(a.getAttribute('data-shop')); return; }
-    var sm = e.target.closest && e.target.closest('summary');
-    if (sm) e.preventDefault();
-  }, true);
-
-  /* --- 写真ボタン（写真枠の下） --- */
-  var photoTools = el('div', { 'class':'ed-photo-tools', 'data-editor-ui':'' });
-  var pickBtn = el('button', { type:'button', 'class':'ed-btn ed-main' }, 'アルバムから選ぶ');
-  var delBtn = el('button', { type:'button', 'class':'ed-btn ed-off' }, '写真を外す');
-  pickBtn.addEventListener('click', function(){ fileInput.click(); });
-  delBtn.addEventListener('click', removeImage);
-  photoTools.appendChild(pickBtn); photoTools.appendChild(delBtn);
-  if (photo) photo.parentNode.insertBefore(photoTools, photo.nextSibling);
-
-  /* --- 設定シート --- */
-  var sheet = el('div', { 'class':'ed-sheet', 'data-editor-ui':'', role:'dialog', 'aria-label':'商品名とリンクの設定' });
-  var head = el('div', { 'class':'ed-close' });
-  head.appendChild(el('h2', null, '商品名・リンク・写真'));
-  var closeBtn = el('button', { type:'button', 'class':'ed-btn ed-sub' }, '閉じる');
-  closeBtn.addEventListener('click', closeSheet);
-  head.appendChild(closeBtn);
-  sheet.appendChild(head);
-
-  sheet.appendChild(el('label', { 'for':'ed-product' }, '商品名（ページ内の商品名がまとめて変わります）'));
-  var productInput = el('input', { type:'text', id:'ed-product', placeholder:'例：〇〇 高反発マットレス' });
-  productInput.value = data.product;
-  productInput.addEventListener('input', function(){ data.product = productInput.value.trim(); applyProduct(); save(); });
-  sheet.appendChild(productInput);
-
-  sheet.appendChild(el('label', { 'for':'ed-site' }, 'サイト名（フッターの表記に使います）'));
-  var siteInput = el('input', { type:'text', id:'ed-site', placeholder:'例：〇〇の交替勤務レビュー' });
-  siteInput.value = data.site;
-  siteInput.addEventListener('input', function(){ data.site = siteInput.value.trim(); applySite(); save(); });
-  sheet.appendChild(siteInput);
-
-  sheet.appendChild(el('h3', null, '購入ボタンのリンク先'));
-  var shopFields = {};
-  ['rakuten', 'amazon'].forEach(function(shop){
-    var box = el('div', { 'class':'ed-box' });
-    box.appendChild(el('label', { 'for':'ed-url-' + shop, style:'margin-top:0' }, SHOP_NAMES[shop] + 'で詳細を見る のURL（3か所まとめて変わります）'));
-    var inp = el('input', { type:'url', id:'ed-url-' + shop, inputmode:'url', placeholder:'https://' });
-    inp.value = data.shops[shop];
-    inp.addEventListener('input', function(){
-      data.shops[shop] = inp.value.trim();
-      applyShops();
-      save();
-    });
-    box.appendChild(inp);
-    var paste = el('button', { type:'button', 'class':'ed-btn ed-sub' }, 'コピーしたURLを貼り付け');
-    paste.addEventListener('click', function(){
-      if (!navigator.clipboard || !navigator.clipboard.readText) { inp.focus(); toast('入力欄を長押しして貼り付けてください'); return; }
-      navigator.clipboard.readText().then(function(t){
-        t = (t || '').trim();
-        if (!/^https?:\/\//i.test(t)) { toast('コピーした中身がURLではありません'); return; }
-        inp.value = t; inp.dispatchEvent(new Event('input')); toast(SHOP_NAMES[shop] + 'のURLを入れました');
-      }, function(){ inp.focus(); toast('入力欄を長押しして貼り付けてください'); });
-    });
-    box.appendChild(paste);
-    if (shop === 'amazon') {
-      var lab = el('label', { style:'display:flex; align-items:center; gap:10px; font-size:14px; color:var(--ink); margin-top:10px' });
-      var cb = el('input', { type:'checkbox', style:'width:22px; height:22px; accent-color:var(--orange)' });
-      cb.checked = data.amazonOn;
-      cb.addEventListener('change', function(){
-        data.amazonOn = cb.checked; applyShops(); save();
-        toast(cb.checked ? 'Amazonのボタンと参加表記を表示します' : 'Amazonのボタンと参加表記を外しました');
-      });
-      lab.appendChild(cb);
-      lab.appendChild(document.createTextNode('Amazonのボタンと参加表記を使う'));
-      box.appendChild(lab);
-    }
-    shopFields[shop] = { box:box, inp:inp };
-    sheet.appendChild(box);
-  });
-
-  sheet.appendChild(el('h3', null, '商品画像'));
-  var pick2 = el('button', { type:'button', 'class':'ed-btn ed-main' }, 'アルバムから選ぶ');
-  pick2.addEventListener('click', function(){ fileInput.click(); });
-  sheet.appendChild(pick2);
-  var del2 = el('button', { type:'button', 'class':'ed-btn ed-sub' }, '写真を外す');
-  del2.addEventListener('click', removeImage);
-  sheet.appendChild(del2);
-
-  sheet.appendChild(el('h3', null, '保存データ'));
-  var resetBtn = el('button', { type:'button', 'class':'ed-btn ed-ghost' }, 'この端末の編集内容をすべて消す');
-  resetBtn.addEventListener('click', function(){
-    if (!window.confirm('この端末に保存した文字・写真・リンクをすべて消して、元に戻します。よろしいですか？')) return;
-    try { localStorage.removeItem(KEY); localStorage.removeItem(IMG_KEY); } catch(e) {}
-    location.reload();
-  });
-  sheet.appendChild(resetBtn);
-  document.body.appendChild(sheet);
-
-  function openSheet(shop){
-    sheet.classList.add('open');
-    if (shop && shopFields[shop]) {
-      var f = shopFields[shop];
-      f.box.classList.add('flash');
-      setTimeout(function(){ if (f.box.scrollIntoView) f.box.scrollIntoView({ block:'center' }); f.inp.focus(); }, 260);
-      setTimeout(function(){ f.box.classList.remove('flash'); }, 1800);
-    }
-  }
-  function closeSheet(){ sheet.classList.remove('open'); }
-
-  /* --- 本番用HTMLを作る --- */
-  function buildHtml(){
-    var r = root.cloneNode(true);
-    all('[data-editor-ui]', r).forEach(function(n){ n.parentNode.removeChild(n); });
-    if (!data.amazonOn) {
-      all('[data-shop="amazon"], [data-amazon]', r).forEach(function(n){ n.parentNode.removeChild(n); });
-      all('.sub', r).forEach(function(n){ n.textContent = n.textContent.replace('楽天市場・Amazonの', '楽天市場の'); });
-    }
-    all('.cta-pair', r).forEach(function(n){ n.classList.toggle('one', n.children.length === 1); });
-    ['js','lp-editor','lp-editing','no-amazon'].forEach(function(c){ r.classList.remove(c); });
-    if (!r.getAttribute('class')) r.removeAttribute('class');
-    all('[contenteditable]', r).forEach(function(n){ n.removeAttribute('contenteditable'); n.removeAttribute('spellcheck'); });
-    all('.reveal.in', r).forEach(function(n){ n.classList.remove('in'); });
-    all('.sticky.hide', r).forEach(function(n){ n.classList.remove('hide'); });
-    all('details[open]', r).forEach(function(n){ n.removeAttribute('open'); });
-    if (data.product) {
-      var t = r.querySelector('title');
-      if (t) t.textContent = titleOriginal.split(PRODUCT_PH).join(data.product);
-      var md = r.querySelector('meta[name="description"]');
-      if (md) md.setAttribute('content', md.getAttribute('content').split(PRODUCT_PH).join(data.product));
-    }
-    return { html:'<!DOCTYPE html>\n' + r.outerHTML + '\n', doc:r };
-  }
-  function checkBeforeCopy(r){
-    var issues = [];
-    var body = r.querySelector('body').cloneNode(true);
-    all('script,style', body).forEach(function(n){ n.parentNode.removeChild(n); });
-    var text = (r.querySelector('title') ? r.querySelector('title').textContent : '') + body.textContent;
-    var left = (text.match(/【ここに|（ここに/g) || []).length;
-    if (left) issues.push('未入力の目印が ' + left + ' か所残っています');
-    ['rakuten', 'amazon'].forEach(function(shop){
-      var bad = all('a[data-shop="' + shop + '"]', r).filter(function(a){ return !/^https?:\/\//i.test(a.getAttribute('href') || ''); }).length;
-      if (bad) issues.push(SHOP_NAMES[shop] + 'のURLが入っていません');
-    });
-    var ng = text.match(NG);
-    if (ng) issues.push('気をつけたい言葉：' + ng.filter(function(v, i, a){ return a.indexOf(v) === i; }).join('、'));
-    return issues;
-  }
-  function copyText(text, msg){
-    var ok = function(){ toast(msg); };
-    var fb = function(){
-      var ta = document.createElement('textarea');
-      ta.value = text; ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
-      var done = false; try { done = document.execCommand('copy'); } catch(e) {}
-      document.body.removeChild(ta);
-      toast(done ? msg : 'コピーできませんでした');
-    };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fb);
-    else fb();
-  }
-
-  /* --- 画面下のバー --- */
-  var bar = el('div', { 'class':'ed-bar', 'data-editor-ui':'' });
-  var toggleBtn = el('button', { type:'button', 'class':'ed-btn ed-off', style:'white-space:pre-line' }, '編集モード\nOFF');
-  toggleBtn.addEventListener('click', function(){ setEditing(!editing); toast(editing ? '編集モードにしました' : 'プレビューにしました'); });
-  var setBtn = el('button', { type:'button', 'class':'ed-btn ed-sub', style:'white-space:pre-line' }, '商品名・\nリンク・写真');
-  setBtn.addEventListener('click', function(){ sheet.classList.contains('open') ? closeSheet() : openSheet(); });
-  var copyBtn = el('button', { type:'button', 'class':'ed-btn ed-main', style:'white-space:pre-line' }, '本番用HTMLを\nコピー');
-  copyBtn.addEventListener('click', function(){
-    var b = buildHtml();
-    var issues = checkBeforeCopy(b.doc);
-    if (issues.length && !window.confirm(issues.join('\n') + '\n\nこのままコピーしますか？')) return;
-    copyText(b.html, '本番用HTMLをコピーしました（' + Math.round(b.html.length / 1024) + 'KB）');
-  });
-  bar.appendChild(toggleBtn); bar.appendChild(setBtn); bar.appendChild(copyBtn);
-  document.body.appendChild(bar);
-
-  /* --- 起動 --- */
-  root.classList.add('lp-editor');
-  applyAll();
-  setEditing(true);
-
-  window.__lpEditor = { buildHtml:buildHtml, checkBeforeCopy:checkBeforeCopy, data:data, setEditing:setEditing };
-})();
-</script>
 </body>
 </html>
